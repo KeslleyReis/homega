@@ -45,21 +45,25 @@ header{position:sticky;top:0;z-index:20;background:rgba(250,248,244,.9);backdrop
 .aviso{font-size:12px;color:var(--mut);text-align:center;padding:7px 12px;background:rgba(241,236,227,.7)}
 
 /* Destaque */
-.hero{padding:44px 0 26px;text-align:center;position:relative}
+.hero{text-align:center;position:relative;display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .35s,padding .45s;padding:44px 0 22px}
+.hero-in{overflow:hidden}
+.hero.some{grid-template-rows:0fr;opacity:0;padding:0}
+.acoes.some{display:none}
+main{padding-top:18px}
 .hero .selo-marca{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);background:var(--papel);border:1px solid var(--ln);border-radius:999px;padding:5px 12px;margin-bottom:14px}
 .hero .selo-marca i{width:7px;height:7px;background:var(--tx);transform:rotate(45deg)}
 .hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px;letter-spacing:-1px;line-height:1.08}
 .hero h1 span{position:relative;white-space:nowrap}
 .hero h1 span::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.06em;height:.32em;background:var(--casa);opacity:.28;border-radius:40% 60% 50% 45%/60% 40% 60% 40%;z-index:-1;transform:rotate(-1deg)}
 .hero p{margin:0 auto;color:var(--mut);max-width:520px}
-.acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 30px}
 .b1,.b2{border-radius:999px;padding:11px 20px;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,box-shadow .2s,background .2s}
 .b1{background:var(--tx);color:#fff;border:1px solid var(--tx)}
 .b2{background:var(--papel);border:1px solid var(--ln)}
 .b1:hover,.b2:hover{transform:translateY(-1px);box-shadow:var(--sombra)}
 .b2 svg{width:16px;height:16px}
 
-.selos{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.selos{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 18px}
 .selos span{font-size:13px;color:var(--tx);background:rgba(255,255,255,.75);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;display:flex;gap:7px;align-items:center}
 .selos span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--via)}
 .selos span:nth-child(2)::before{background:var(--esc)}.selos span:nth-child(3)::before{background:var(--casa)}
@@ -68,7 +72,22 @@ header{position:sticky;top:0;z-index:20;background:rgba(250,248,244,.9);backdrop
 .barra{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .barra h2{font-size:20px;margin:0;letter-spacing:-.3px}
 .barra h2 small{font-size:13px;font-weight:400;color:var(--mut);margin-left:6px}
-.barra select{font:inherit;font-size:14px;border:1px solid var(--ln);border-radius:999px;padding:7px 12px;background:var(--papel);cursor:pointer}
+.ordem{position:relative}
+.ordem-btn{display:flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--papel);border-radius:999px;padding:8px 12px 8px 16px;font-size:14px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.ordem-btn:hover,.ordem-btn[aria-expanded=true]{border-color:#cfc6b8;box-shadow:var(--sombra)}
+.ordem-rot{color:var(--mut)}
+.ordem-btn svg{width:16px;height:16px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ordem-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.ordem-lista{position:absolute;right:0;top:calc(100% + 8px);z-index:12;list-style:none;margin:0;padding:6px;min-width:220px;background:var(--papel);border:1px solid var(--ln);border-radius:14px;box-shadow:0 14px 40px rgba(40,30,20,.14);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:top right;transition:opacity .22s,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
+.ordem.aberta .ordem-lista{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.ordem-lista li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;font-size:14px;cursor:pointer;transition:background .15s}
+.ordem-lista li i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--areia);color:var(--mut);transition:background .2s,color .2s}
+.ordem-lista li:hover,.ordem-lista li.foco{background:var(--areia)}
+.ordem-lista li[aria-selected=true]{font-weight:600}
+.ordem-lista li[aria-selected=true] i{background:var(--tx);color:#fff}
+.ordem-lista li[aria-selected=true]::after{content:"✓";margin-left:auto;color:var(--via);font-weight:700}
+.fav-info{font-size:13px;color:var(--mut);background:var(--casa-bg);border-radius:10px;padding:9px 12px;margin:-2px 0 14px}
+.fav-info button{all:unset;cursor:pointer;color:var(--casa);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:18px;padding-bottom:34px}
 .card{--c:var(--tx);--cb:var(--areia);position:relative;background:var(--papel);border:1px solid var(--ln);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
@@ -111,8 +130,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(250,248,244,.9);backdrop
 .zap h2{margin:0 0 6px;font-size:21px;position:relative}.zap p{margin:0 0 16px;color:#d6d2cb;font-size:14px;position:relative}
 .zap a{position:relative;display:inline-block;background:#25d366;color:#fff;font-weight:700;text-decoration:none;padding:12px 26px;border-radius:999px;transition:transform .15s}
 .zap a:hover{transform:translateY(-1px)}
-.rodape-nota{text-align:center;font-size:12px;color:var(--mut)}
-.sup{background:#fffbe6;border:1px dashed #e0c200;padding:2px 6px;border-radius:4px;font-size:12px;color:#7a6400}
 footer{border-top:1px solid var(--ln);padding:22px 16px;font-size:12px;color:var(--mut);text-align:center;background:rgba(250,248,244,.85)}
 
 /* Janela de detalhes */
@@ -142,7 +159,9 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
   .fav-topo span{display:none}
   .subbarra{justify-content:flex-start;padding:0 8px}
   .subbarra button{padding:8px 10px 10px;font-size:13px}
-  .hero{padding:28px 0 18px}
+  .hero{padding:26px 0 16px}.hero.some{padding:0}
+  .ordem-rot{display:none}
+  .barra{align-items:center}.ordem-lista{left:0;right:auto;transform-origin:top left}
   .grid{grid-template-columns:1fr 1fr;gap:10px}
   .card .b{padding:10px}.card h3{font-size:14px}.porque{display:none}.det .porque{display:block}
   .btn{padding:10px 6px;font-size:13px}
@@ -165,32 +184,35 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
 <div class="aviso">A HÔmega pode receber comissão pelas compras feitas nos links desta página, sem custo extra para você.</div>
 
 <main class="wrap">
-  <section class="hero">
+  <section class="hero" id="hero"><div class="hero-in">
     <div class="selo-marca"><i></i>Curadoria HÔmega</div>
     <h1>Confiança em <span>cada escolha.</span></h1>
     <p>Achados de organização escolhidos a dedo para escritório, casa e viagem. Um clique e você está no anúncio.</p>
-    <div class="acoes">
-      <a class="b1" href="#achados">Explorar achados</a>
-      <button class="b2" id="surpresa" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg>Me surpreenda</button>
-    </div>
-  </section>
+  </div></section>
 
   <div class="selos"><span>Nota mínima 4,5 nas lojas</span><span>Links diretos para o anúncio</span><span>Compra, entrega e troca pela loja</span></div>
+  <div class="acoes">
+    <a class="b1" href="#achados" id="explorar">Explorar achados</a>
+    <button class="b2" id="surpresa" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg>Me surpreenda</button>
+  </div>
 
   <div class="barra" id="achados">
     <h2 id="titulo">Todos os achados<small id="qtd"></small></h2>
-    <select id="ordem" aria-label="Ordenar achados">
-      <option value="rel">Mais recomendados</option>
-      <option value="nota">Melhor nota</option>
-      <option value="menor">Menor preço</option>
-      <option value="maior">Maior preço</option>
-      <option value="aval">Mais avaliados</option>
-    </select>
+    <div class="ordem" id="ordem">
+      <button type="button" class="ordem-btn" id="ordemBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="ordemLista"><span class="ordem-rot">Ordenar:</span> <b id="ordemTxt">Mais recomendados</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <ul class="ordem-lista" id="ordemLista" role="listbox" aria-label="Ordenar achados" tabindex="-1">
+        <li role="option" data-v="rel" aria-selected="true"><i>✦</i>Mais recomendados</li>
+        <li role="option" data-v="nota"><i>★</i>Melhor nota</li>
+        <li role="option" data-v="menor"><i>↓</i>Menor preço</li>
+        <li role="option" data-v="maior"><i>↑</i>Maior preço</li>
+        <li role="option" data-v="aval"><i>♥</i>Mais avaliados</li>
+      </ul>
+    </div>
   </div>
+  <div class="fav-info" id="favInfo" hidden>Seus favoritos ficam salvos neste aparelho. Para abrir em outro celular ou computador, <button type="button" id="favLink">copie o link da sua lista</button>.</div>
   <div class="grid" id="grid"></div>
 
   <div class="zap"><h2>Receba 1 achado por dia</h2><p>Ofertas de organização no canal da HÔmega no WhatsApp. Sem spam, saia quando quiser.</p><a id="zap" href="#" target="_blank" rel="noopener">Entrar no canal</a></div>
-  <p class="rodape-nota">Preços consultados em <span id="data"></span> e podem mudar na loja. <span class="sup">⚠️ Produtos, preços, notas e links são de exemplo</span></p>
 </main>
 
 <footer>HÔmega · Confiança em cada escolha<br>Somos um site de recomendações. Não vendemos produtos: compra, entrega e troca são feitas pela loja escolhida. Contém links de afiliado. · <a href="privacidade.html">Política de privacidade</a></footer>
@@ -205,10 +227,10 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
 const D=JSON.parse(document.getElementById('dados').textContent);
 const $=id=>document.getElementById(id);
 const CATS=[
-  {nome:'Todos',cor:'var(--tx)'},
-  {nome:'Escritório',cls:'cat-esc',cor:'var(--esc)'},
-  {nome:'Casa e organização',cls:'cat-casa',cor:'var(--casa)'},
-  {nome:'Viagem e rotina',cls:'cat-via',cor:'var(--via)'}
+  {nome:'Todos',cor:'var(--tx)',slug:''},
+  {nome:'Escritório',cls:'cat-esc',cor:'var(--esc)',slug:'escritorio'},
+  {nome:'Casa e organização',cls:'cat-casa',cor:'var(--casa)',slug:'casa'},
+  {nome:'Viagem e rotina',cls:'cat-via',cor:'var(--via)',slug:'viagem'}
 ];
 const ICONES={
   'cat-esc':'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="26" width="36" height="14" rx="3"/><path d="M12 26V16h8v10M24 26V12h6v14M34 26v-8h4v8"/></svg>',
@@ -220,7 +242,6 @@ let cat='Todos',q='',ordem='rel',soFav=false;
 let favs=new Set();
 try{favs=new Set(JSON.parse(localStorage.getItem('homega-favs')||'[]'))}catch(e){}
 
-$('data').textContent=D.atualizado_em;
 $('zap').href=D.whatsapp;
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const btnCls=l=>l.toLowerCase().includes('amazon')?'amazon':'shopee';
@@ -234,12 +255,60 @@ CATS.forEach(c=>{
   const b=document.createElement('button');b.type='button';b.dataset.cat=c.nome;b.style.setProperty('--c',c.cor);
   const n=c.nome==='Todos'?D.produtos.length:D.produtos.filter(p=>p.categoria===c.nome).length;
   b.innerHTML=`<i></i>${esc(c.nome)}<small>${n}</small>`;
-  b.onclick=()=>{cat=c.nome;soFav=false;render();b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});irParaLista()};
+  b.onclick=()=>{ir(c.slug);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});irParaLista()};
   tabs.appendChild(b);
 });
 $('busca').oninput=e=>{q=semAcento(e.target.value.trim());render()};
-$('ordem').onchange=e=>{ordem=e.target.value;render()};
-$('favTopo').onclick=()=>{soFav=!soFav;if(soFav)cat='Todos';render();irParaLista()};
+$('favTopo').onclick=()=>{ir(soFav?'':'favoritos');irParaLista()};
+$('explorar').onclick=e=>{e.preventDefault();$('achados').scrollIntoView({behavior:'smooth'})};
+document.querySelector('.topo a').onclick=e=>{e.preventDefault();ir('');scrollTo({top:0,behavior:'smooth'})};
+
+/* Endereços de cada tela: #escritorio, #casa, #viagem, #favoritos (o botão Voltar funciona) */
+function ir(h){history.pushState(null,'',h?'#'+h:location.pathname+location.search);lerEndereco()}
+function lerEndereco(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const it=h.match(/^item-(\d+)$/);
+  if(it){if(!$('grid').children.length)render();abrir(+it[1],true);return}
+  if(jan.open)jan.close();
+  if(h.startsWith('favoritos=')){
+    const ids=h.slice(10).split(',').filter(id=>D.produtos.some(p=>p.id===id));
+    ids.forEach(id=>favs.add(id));salvarFavs();
+    history.replaceState(null,'','#favoritos');
+    if(ids.length)aviso(ids.length===1?'1 favorito adicionado':ids.length+' favoritos adicionados');
+  }
+  const c=CATS.find(x=>x.slug&&x.slug===h);
+  soFav=h.startsWith('favoritos');cat=c?c.nome:'Todos';
+  render();
+}
+addEventListener('popstate',lerEndereco);
+
+/* Lista de ordenação */
+const ord=$('ordem'),ordBtn=$('ordemBtn'),ordLis=[...ord.querySelectorAll('li')];
+let ordFoco=0;
+function abrirOrdem(abre){
+  ord.classList.toggle('aberta',abre);ordBtn.setAttribute('aria-expanded',abre);
+  if(abre){ordFoco=ordLis.findIndex(li=>li.dataset.v===ordem);focarOrdem();$('ordemLista').focus({preventScroll:true})}
+}
+function focarOrdem(){ordLis.forEach((li,i)=>li.classList.toggle('foco',i===ordFoco))}
+function escolherOrdem(li){
+  ordem=li.dataset.v;ordLis.forEach(x=>x.setAttribute('aria-selected',x===li));
+  $('ordemTxt').textContent=li.textContent.slice(1);abrirOrdem(false);ordBtn.focus({preventScroll:true});render();
+}
+ordBtn.onclick=()=>abrirOrdem(!ord.classList.contains('aberta'));
+ordLis.forEach(li=>li.onclick=()=>escolherOrdem(li));
+$('ordemLista').addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){ordFoco=(ordFoco+1)%ordLis.length;focarOrdem();e.preventDefault()}
+  else if(e.key==='ArrowUp'){ordFoco=(ordFoco+ordLis.length-1)%ordLis.length;focarOrdem();e.preventDefault()}
+  else if(e.key==='Enter'||e.key===' '){escolherOrdem(ordLis[ordFoco]);e.preventDefault()}
+  else if(e.key==='Escape'||e.key==='Tab'){abrirOrdem(false);ordBtn.focus({preventScroll:true})}
+});
+document.addEventListener('click',e=>{if(!ord.contains(e.target))abrirOrdem(false)});
+
+/* Link da lista de favoritos, para abrir em outro aparelho */
+$('favLink').onclick=async()=>{
+  const url=location.origin+location.pathname+'#favoritos='+[...favs].join(',');
+  try{await navigator.clipboard.writeText(url);aviso('Link da sua lista copiado')}catch(e){prompt('Copie o link da sua lista:',url)}
+};
 function irParaLista(){const t=$('achados').getBoundingClientRect().top;if(t>innerHeight*.45||t<0)$('achados').scrollIntoView({behavior:'smooth'})}
 
 function salvarFavs(){try{localStorage.setItem('homega-favs',JSON.stringify([...favs]))}catch(e){}$('favQtd').textContent=favs.size||''}
@@ -272,11 +341,14 @@ function render(){
   let l=D.produtos.filter(p=>(soFav?favs.has(p.id):(cat==='Todos'||p.categoria===cat))&&(!q||semAcento(p.nome+' '+p.porque+' '+p.categoria).includes(q)));
   const ord={nota:(a,b)=>b.nota-a.nota,menor:(a,b)=>preco(a)-preco(b),maior:(a,b)=>preco(b)-preco(a),aval:(a,b)=>b.avaliacoes-a.avaliacoes}[ordem];
   if(ord)l=[...l].sort(ord);
+  const home=!soFav&&cat==='Todos';
+  $('hero').classList.toggle('some',!home);document.querySelector('.acoes').classList.toggle('some',!home);
+  $('favInfo').hidden=!(soFav&&favs.size);
   $('titulo').firstChild.textContent=soFav?'Meus favoritos':(cat==='Todos'?'Todos os achados':cat);
   $('qtd').textContent=l.length===1?'1 achado':l.length+' achados';
   $('grid').innerHTML=l.length?l.map(card).join(''):
     `<div class="vazio">${soFav?'Você ainda não favoritou nenhum achado. Toque no coração de um item para guardar aqui.':'Nenhum achado com essa busca ainda.'}<br><button class="b2" type="button" id="limpar">Ver todos os achados</button></div>`;
-  const lp=$('limpar');if(lp)lp.onclick=()=>{cat='Todos';q='';soFav=false;$('busca').value='';render()};
+  const lp=$('limpar');if(lp)lp.onclick=()=>{q='';$('busca').value='';ir('')};
   revelar();
 }
 
@@ -308,9 +380,10 @@ function abrir(n,semHistorico){
   const cf=jan.querySelector('.fav-det');cf.onclick=()=>alternarFav(p.id,cf);
   $('compartilhar').onclick=()=>compartilhar(p,n);
   if(!jan.open)jan.showModal();
-  if(!semHistorico)history.replaceState(null,'','#item-'+n);
+  if(!semHistorico){hashAntes=location.hash;history.replaceState(null,'','#item-'+n)}
 }
-jan.addEventListener('close',()=>{if(location.hash.startsWith('#item-'))history.replaceState(null,'',location.pathname+location.search)});
+let hashAntes='';
+jan.addEventListener('close',()=>{if(location.hash.startsWith('#item-'))history.replaceState(null,'',hashAntes||location.pathname+location.search);hashAntes=''});
 jan.addEventListener('click',e=>{if(e.target===jan)jan.close()});
 async function compartilhar(p,n){
   const url=location.origin+location.pathname+'#item-'+n;
@@ -329,7 +402,6 @@ let tAviso;function aviso(t){const el=$('toast');el.textContent=t;el.classList.a
 addEventListener('scroll',()=>$('sobe').classList.toggle('on',scrollY>600),{passive:true});
 $('sobe').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
-salvarFavs();render();
-const m=location.hash.match(/^#item-(\d+)$/);if(m)abrir(+m[1],true);
+salvarFavs();lerEndereco();
 </script>
 </body></html>
