@@ -3,6 +3,9 @@
 <title>HÔmega · Achados de organização</title>
 <meta name="description" content="Achados de organização para escritório, casa e viagem, escolhidos pela HÔmega. Um clique e você está no anúncio.">
 <meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <style>
 :root{
   --tx:#1d1d1f;--mut:#6c6a66;--ln:#e8e4dc;--bg:#faf8f4;--papel:#fff;--areia:#f1ece3;
@@ -151,15 +154,21 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--tx);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .topo-btn{position:fixed;right:16px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--papel);box-shadow:var(--sombra);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;z-index:15;font-size:18px}
+.so-cel{display:none}
+.fim-cel{text-align:center;margin:0 0 22px}.fim-cel .selos{margin-bottom:12px}
 .topo-btn.on{opacity:1;pointer-events:auto}
 
 @media(max-width:620px){
   html{scroll-padding-top:120px}
+  .so-pc{display:none!important}.so-cel{display:block}span.so-cel{display:inline}
+  .hero .selo-marca,.hero p,#surpresa{display:none}
+  .hero{padding:22px 0 14px}.hero h1{margin:0}
+  .acoes{margin:0 0 22px}
   .topo{gap:10px;padding:8px 12px}.topo .logo{height:30px}
   .fav-topo span{display:none}
   .subbarra{justify-content:flex-start;padding:0 8px}
   .subbarra button{padding:8px 10px 10px;font-size:13px}
-  .hero{padding:26px 0 16px}.hero.some{padding:0}
+  .hero.some{padding:0}
   .ordem-rot{display:none}
   .barra{align-items:center}.ordem-lista{left:0;right:auto;transform-origin:top left}
   .grid{grid-template-columns:1fr 1fr;gap:10px}
@@ -181,7 +190,7 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
   </div>
   <nav class="subbarra" id="tabs" aria-label="Categorias"></nav>
 </header>
-<div class="aviso">A HÔmega pode receber comissão pelas compras feitas nos links desta página, sem custo extra para você.</div>
+<div class="aviso"><span class="so-pc">A HÔmega pode receber comissão pelas compras feitas nos links desta página, sem custo extra para você.</span><span class="so-cel">Contém links de afiliado, sem custo extra para você.</span></div>
 
 <main class="wrap">
   <section class="hero" id="hero"><div class="hero-in">
@@ -190,7 +199,7 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
     <p>Achados de organização escolhidos a dedo para escritório, casa e viagem. Um clique e você está no anúncio.</p>
   </div></section>
 
-  <div class="selos"><span>Nota mínima 4,5 nas lojas</span><span>Links diretos para o anúncio</span><span>Compra, entrega e troca pela loja</span></div>
+  <div class="selos so-pc"><span>Nota mínima 4,5 nas lojas</span><span>Links diretos para o anúncio</span><span>Compra, entrega e troca pela loja</span></div>
   <div class="acoes">
     <a class="b1" href="#achados" id="explorar">Explorar achados</a>
     <button class="b2" id="surpresa" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg>Me surpreenda</button>
@@ -212,6 +221,10 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
   <div class="fav-info" id="favInfo" hidden>Seus favoritos ficam salvos neste aparelho. Para abrir em outro celular ou computador, <button type="button" id="favLink">copie o link da sua lista</button>.</div>
   <div class="grid" id="grid"></div>
 
+  <div class="fim-cel so-cel" id="fimCel">
+    <div class="selos"><span>Nota mínima 4,5 nas lojas</span><span>Links diretos para o anúncio</span><span>Compra, entrega e troca pela loja</span></div>
+    <button class="b2" type="button" id="surpresa2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg>Me surpreenda</button>
+  </div>
   <div class="zap"><h2>Receba 1 achado por dia</h2><p>Ofertas de organização no canal da HÔmega no WhatsApp. Sem spam, saia quando quiser.</p><a id="zap" href="#" target="_blank" rel="noopener">Entrar no canal</a></div>
 </main>
 
@@ -395,7 +408,7 @@ async function compartilhar(p,n){
 }
 
 /* Me surpreenda */
-$('surpresa').onclick=()=>{const n=1+Math.floor(Math.random()*D.produtos.length);abrir(n)};
+$('surpresa2').onclick=$('surpresa').onclick=()=>{const n=1+Math.floor(Math.random()*D.produtos.length);abrir(n)};
 
 /* Avisos e botão de topo */
 let tAviso;function aviso(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tAviso);tAviso=setTimeout(()=>el.classList.remove('on'),1800)}
