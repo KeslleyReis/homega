@@ -3,6 +3,17 @@
 <title>HÔmega · Achados de organização</title>
 <meta name="description" content="Achados de organização para escritório, casa e viagem, escolhidos pela HÔmega. Um clique e você está no anúncio.">
 <meta name="theme-color" content="#faf8f4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HÔmega">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://homega-achados.pages.dev/">
+<meta property="og:title" content="HÔmega · Achados de organização">
+<meta property="og:description" content="Achados de organização para escritório, casa e viagem. Um clique e você está no anúncio da loja.">
+<meta property="og:image" content="https://homega-achados.pages.dev/img/capa-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HÔmega: confiança em cada escolha. Achados de organização para escritório, casa e viagem.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -162,6 +173,7 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
   html{scroll-padding-top:120px}
   .so-pc{display:none!important}.so-cel{display:block}span.so-cel{display:inline}
   .hero .selo-marca,.hero p,#surpresa{display:none}
+  .hero .sub-cel{display:block;margin:8px auto 0;color:var(--mut);font-size:15px;max-width:300px}
   .hero{padding:22px 0 14px}.hero h1{margin:0}
   .acoes{margin:0 0 22px}
   .topo{gap:10px;padding:8px 12px}.topo .logo{height:30px}
@@ -197,6 +209,7 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
     <div class="selo-marca"><i></i>Curadoria HÔmega</div>
     <h1>Confiança em <span>cada escolha.</span></h1>
     <p>Achados de organização escolhidos a dedo para escritório, casa e viagem. Um clique e você está no anúncio.</p>
+    <div class="sub-cel so-cel">Achados de organização com link direto para a Shopee.</div>
   </div></section>
 
   <div class="selos so-pc"><span>Nota mínima 4,5 nas lojas</span><span>Links diretos para o anúncio</span><span>Compra, entrega e troca pela loja</span></div>
@@ -260,6 +273,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const btnCls=l=>l.toLowerCase().includes('amazon')?'amazon':'shopee';
 const preco=p=>parseFloat(String(p.ofertas[0].preco).replace(/[^\d,]/g,'').replace(',','.'))||0;
 const numero=p=>D.produtos.indexOf(p)+1;
+const porId=id=>D.produtos.find(p=>p.id===id);
 const semAcento=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 
 /* Subbarra de categorias */
@@ -280,8 +294,10 @@ document.querySelector('.topo a').onclick=e=>{e.preventDefault();ir('');scrollTo
 function ir(h){history.pushState(null,'',h?'#'+h:location.pathname+location.search);lerEndereco()}
 function lerEndereco(){
   const h=decodeURIComponent(location.hash.slice(1));
+  /* Link fixo do produto: #p/<id>. Links antigos #item-N (posição) viram #p/<id>. */
   const it=h.match(/^item-(\d+)$/);
-  if(it){if(!$('grid').children.length)render();abrir(+it[1],true);return}
+  if(it){const p=D.produtos[+it[1]-1];if(p){history.replaceState(null,'','#p/'+p.id);return lerEndereco()}}
+  if(h.startsWith('p/')&&porId(h.slice(2))){if(!$('grid').children.length)render();abrir(h.slice(2),true);return}
   if(jan.open)jan.close();
   if(h.startsWith('favoritos=')){
     const ids=h.slice(10).split(',').filter(id=>D.produtos.some(p=>p.id===id));
@@ -340,11 +356,11 @@ const outras=p=>{const a=p.ofertas.slice(1).map(x=>`<a href="${esc(x.link)}" tar
 
 function card(p){
   const cls=clsCat(p.categoria),n=numero(p);
-  return `<article class="card revela ${cls}" id="item-${n}">
-  <button class="foto" type="button" data-abre="${n}" aria-label="Ver detalhes de ${esc(p.nome)}">${foto(p,cls)}</button>
+  return `<article class="card revela ${cls}" id="p-${esc(p.id)}">
+  <button class="foto" type="button" data-abre="${esc(p.id)}" aria-label="Ver detalhes de ${esc(p.nome)}">${foto(p,cls)}</button>
   <span class="num">#${n}</span>${coracao(p)}
   <div class="b"><span class="cat">${esc(p.categoria)}</span>
-  <h3><button type="button" data-abre="${n}">${esc(p.nome)}</button></h3><p class="porque">${esc(p.porque)}</p>
+  <h3><button type="button" data-abre="${esc(p.id)}">${esc(p.nome)}</button></h3><p class="porque">${esc(p.porque)}</p>
   ${notaTxt(p)}${botao(p.ofertas[0])}${outras(p)}</div></article>`;
 }
 
@@ -373,13 +389,13 @@ setTimeout(()=>document.querySelectorAll('.card.revela').forEach(c=>c.classList.
 /* Cliques na grade */
 $('grid').addEventListener('click',e=>{
   const f=e.target.closest('[data-fav]');if(f){alternarFav(f.dataset.fav,f);return}
-  const a=e.target.closest('[data-abre]');if(a)abrir(+a.dataset.abre);
+  const a=e.target.closest('[data-abre]');if(a)abrir(a.dataset.abre);
 });
 
-/* Janela de detalhes, abre também por link: ...#item-3 */
+/* Janela de detalhes, abre também por link fixo: ...#p/organizador-mesa */
 const jan=$('janela');
-function abrir(n,semHistorico){
-  const p=D.produtos[n-1];if(!p)return;
+function abrir(id,semHistorico){
+  const p=porId(id);if(!p)return;const n=numero(p);
   const cls=clsCat(p.categoria);
   jan.className=cls;
   jan.innerHTML=`<button class="fechar" type="button" aria-label="Fechar">×</button><div class="det ${cls}">
@@ -391,15 +407,15 @@ function abrir(n,semHistorico){
   <span class="dica">Você compra direto na loja. A HÔmega só indica.</span></div></div>`;
   jan.querySelector('.fechar').onclick=()=>jan.close();
   const cf=jan.querySelector('.fav-det');cf.onclick=()=>alternarFav(p.id,cf);
-  $('compartilhar').onclick=()=>compartilhar(p,n);
+  $('compartilhar').onclick=()=>compartilhar(p);
   if(!jan.open)jan.showModal();
-  if(!semHistorico){hashAntes=location.hash;history.replaceState(null,'','#item-'+n)}
+  if(!semHistorico){hashAntes=location.hash;history.replaceState(null,'','#p/'+p.id)}
 }
 let hashAntes='';
-jan.addEventListener('close',()=>{if(location.hash.startsWith('#item-'))history.replaceState(null,'',hashAntes||location.pathname+location.search);hashAntes=''});
+jan.addEventListener('close',()=>{if(location.hash.startsWith('#p/'))history.replaceState(null,'',hashAntes||location.pathname+location.search);hashAntes=''});
 jan.addEventListener('click',e=>{if(e.target===jan)jan.close()});
-async function compartilhar(p,n){
-  const url=location.origin+location.pathname+'#item-'+n;
+async function compartilhar(p){
+  const url=location.origin+location.pathname+'#p/'+p.id;
   const dados={title:'HÔmega · '+p.nome,text:p.porque,url};
   try{
     if(navigator.share){await navigator.share(dados);return}
@@ -408,7 +424,7 @@ async function compartilhar(p,n){
 }
 
 /* Me surpreenda */
-$('surpresa2').onclick=$('surpresa').onclick=()=>{const n=1+Math.floor(Math.random()*D.produtos.length);abrir(n)};
+$('surpresa2').onclick=$('surpresa').onclick=()=>{abrir(D.produtos[Math.floor(Math.random()*D.produtos.length)].id)};
 
 /* Avisos e botão de topo */
 let tAviso;function aviso(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tAviso);tAviso=setTimeout(()=>el.classList.remove('on'),1800)}
