@@ -2,78 +2,334 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HÔmega · Achados de organização</title>
 <meta name="description" content="Achados de organização para escritório, casa e viagem, escolhidos pela HÔmega. Um clique e você está no anúncio.">
+<meta name="theme-color" content="#faf8f4">
 <style>
-:root{--tx:#141414;--mut:#6b6b70;--ln:#e6e6e8;--bg:#f6f6f4;--shopee:#ee4d2d;--amazon:#232f3e}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tx);background:#fff;line-height:1.45}
-a{color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-header{border-bottom:1px solid var(--ln);position:sticky;top:0;background:#fff;z-index:5}
-header .wrap{display:flex;align-items:center;gap:14px;padding:10px 16px}header img{height:32px}
-header input{flex:1;min-width:0;padding:9px 14px;border:1px solid #ccc;border-radius:20px;font:inherit;font-size:15px}
-.aviso{background:var(--bg);font-size:12px;color:var(--mut);text-align:center;padding:6px 12px}
-.hero{padding:28px 0 18px;text-align:center}.hero h1{font-size:30px;margin:0 0 6px;letter-spacing:-.5px}
-.hero p{margin:0;color:var(--mut)}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;justify-content:center;flex-wrap:wrap}
-.tabs button{border:1px solid var(--tx);background:#fff;border-radius:20px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
-.tabs button.on{background:var(--tx);color:#fff}
-.selos{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding-bottom:28px}
-.card{border:1px solid var(--ln);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
-.card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--bg)}
-.card .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.cat{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut)}
-.num{color:var(--tx);font-size:13px;margin-right:4px}.ph{aspect-ratio:1/1;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mut);font-size:14px;text-align:center;padding:10px}.ph small{font-size:11px;margin-top:4px}.card h3{font-size:16px;margin:0}.porque{font-size:14px;color:#3a3a3c;margin:0}
-.nota{font-size:13px;color:var(--mut)}.nota b{color:var(--tx)}
-.btn{display:block;text-align:center;color:#fff;font-weight:700;text-decoration:none;padding:12px;border-radius:8px;margin-top:auto;font-size:15px}
-.btn small{display:block;font-weight:500;font-size:13px;opacity:.9}.btn.shopee{background:var(--shopee)}.btn.amazon{background:var(--amazon)}
+:root{
+  --tx:#1d1d1f;--mut:#6c6a66;--ln:#e8e4dc;--bg:#faf8f4;--papel:#fff;--areia:#f1ece3;
+  --esc:#5f8494;--esc-bg:#e7eff2;--casa:#bf8467;--casa-bg:#f6ebe3;--via:#6f927d;--via-bg:#e6efe9;
+  --shopee:#ee4d2d;--amazon:#232f3e;--raio:14px;--sombra:0 1px 2px rgba(40,30,20,.05),0 6px 18px rgba(40,30,20,.06)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--bg);line-height:1.45}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/pinceladas.svg) center/cover no-repeat;pointer-events:none}
+a{color:inherit}button{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+/* Topo: barra de pesquisa + subbarra de categorias */
+header{position:sticky;top:0;z-index:20;background:rgba(250,248,244,.9);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--ln)}
+.topo{display:flex;align-items:center;gap:14px;padding:10px 16px}
+.topo .logo{height:34px;display:block;border-radius:6px;mix-blend-mode:multiply}
+.busca{flex:1;min-width:0;position:relative}
+.busca svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--mut)}
+.busca input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--ln);border-radius:999px;font:inherit;font-size:15px;background:var(--papel);transition:border-color .2s,box-shadow .2s}
+.busca input:focus{outline:none;border-color:#cfc6b8;box-shadow:0 0 0 4px rgba(191,132,103,.12)}
+.fav-topo{position:relative;border:1px solid var(--ln);background:var(--papel);border-radius:999px;padding:8px 12px;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;white-space:nowrap}
+.fav-topo svg{width:17px;height:17px}.fav-topo.on{border-color:var(--casa);color:var(--casa)}
+.fav-topo b{font-size:12px;background:var(--casa);color:#fff;border-radius:999px;padding:0 6px;min-width:18px;text-align:center}
+.fav-topo b:empty{display:none}
+
+.subbarra{display:flex;justify-content:center;gap:6px;overflow-x:auto;padding:2px 16px 0;scrollbar-width:none}
+.subbarra::-webkit-scrollbar{display:none}
+.subbarra button{--c:var(--tx);position:relative;border:0;background:none;padding:9px 14px 11px;font-size:14px;cursor:pointer;white-space:nowrap;color:var(--mut);display:flex;align-items:center;gap:7px;transition:color .2s}
+.subbarra button i{width:8px;height:8px;border-radius:50%;background:var(--c);opacity:.55;transition:transform .25s,opacity .25s}
+.subbarra button small{font-size:11px;color:var(--mut);background:var(--areia);border-radius:999px;padding:1px 7px}
+.subbarra button::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--c);transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.subbarra button:hover{color:var(--tx)}
+.subbarra button:hover i{transform:scale(1.3);opacity:1}
+.subbarra button.on{color:var(--tx);font-weight:600}
+.subbarra button.on i{opacity:1;transform:scale(1.3)}
+.subbarra button.on::after{transform:scaleX(1)}
+.subbarra button.on small{background:var(--c);color:#fff}
+
+.aviso{font-size:12px;color:var(--mut);text-align:center;padding:7px 12px;background:rgba(241,236,227,.7)}
+
+/* Destaque */
+.hero{padding:44px 0 26px;text-align:center;position:relative}
+.hero .selo-marca{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);background:var(--papel);border:1px solid var(--ln);border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.hero .selo-marca i{width:7px;height:7px;background:var(--tx);transform:rotate(45deg)}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px;letter-spacing:-1px;line-height:1.08}
+.hero h1 span{position:relative;white-space:nowrap}
+.hero h1 span::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.06em;height:.32em;background:var(--casa);opacity:.28;border-radius:40% 60% 50% 45%/60% 40% 60% 40%;z-index:-1;transform:rotate(-1deg)}
+.hero p{margin:0 auto;color:var(--mut);max-width:520px}
+.acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.b1,.b2{border-radius:999px;padding:11px 20px;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,box-shadow .2s,background .2s}
+.b1{background:var(--tx);color:#fff;border:1px solid var(--tx)}
+.b2{background:var(--papel);border:1px solid var(--ln)}
+.b1:hover,.b2:hover{transform:translateY(-1px);box-shadow:var(--sombra)}
+.b2 svg{width:16px;height:16px}
+
+.selos{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.selos span{font-size:13px;color:var(--tx);background:rgba(255,255,255,.75);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;display:flex;gap:7px;align-items:center}
+.selos span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--via)}
+.selos span:nth-child(2)::before{background:var(--esc)}.selos span:nth-child(3)::before{background:var(--casa)}
+
+/* Lista */
+.barra{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.barra h2{font-size:20px;margin:0;letter-spacing:-.3px}
+.barra h2 small{font-size:13px;font-weight:400;color:var(--mut);margin-left:6px}
+.barra select{font:inherit;font-size:14px;border:1px solid var(--ln);border-radius:999px;padding:7px 12px;background:var(--papel);cursor:pointer}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:18px;padding-bottom:34px}
+.card{--c:var(--tx);--cb:var(--areia);position:relative;background:var(--papel);border:1px solid var(--ln);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sombra);border-color:#ddd5c8}
+.card.revela{opacity:0;transform:translateY(14px)}
+.card.visto{opacity:1;transform:none;transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.foto{position:relative;aspect-ratio:1/1;background:var(--cb);cursor:pointer;overflow:hidden;border:0;padding:0;width:100%;display:block}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .foto img{transform:scale(1.04)}
+.ph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--c);font-size:13px}
+.ph svg{width:54px;height:54px;opacity:.75;transition:transform .4s}
+.card:hover .ph svg{transform:rotate(-4deg) scale(1.06)}
+.ph small{color:var(--mut);font-size:11px}
+.num{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);border-radius:999px;font-size:12px;font-weight:700;padding:3px 9px}
+.coracao{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;transition:transform .2s}
+.coracao svg{width:18px;height:18px;fill:none;stroke:var(--tx);stroke-width:2;transition:fill .2s,stroke .2s}
+.coracao:hover{transform:scale(1.1)}
+.coracao.on svg{fill:var(--casa);stroke:var(--casa)}
+.coracao.pulsa{animation:pulsa .4s}
+@keyframes pulsa{50%{transform:scale(1.3)}}
+.card .b{padding:13px 15px 15px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--c);font-weight:600;display:flex;align-items:center;gap:6px}
+.cat::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+.card h3{font-size:16px;margin:0;line-height:1.3}
+.card h3 button{all:unset;cursor:pointer}
+.card h3 button:hover{text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:3px}
+.porque{font-size:14px;color:#47443f;margin:0}
+.nota{font-size:13px;color:var(--mut)}.nota b{color:var(--tx)}.estrela{color:#e0a43a}
+.btn{display:block;text-align:center;color:#fff;font-weight:700;text-decoration:none;padding:11px;border-radius:10px;margin-top:auto;font-size:15px;transition:filter .2s,transform .15s}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn small{display:block;font-weight:500;font-size:13px;opacity:.92}
+.btn.shopee{background:var(--shopee)}.btn.amazon{background:var(--amazon)}
 .alt{font-size:13px;text-align:center;color:var(--mut)}.alt a{font-weight:600}
-.zap{background:var(--tx);color:#fff;border-radius:14px;padding:22px;text-align:center;margin:8px 0 28px}
-.zap h2{margin:0 0 6px;font-size:20px}.zap p{margin:0 0 14px;color:#cfcfcf;font-size:14px}
-.zap a{display:inline-block;background:#25d366;color:#fff;font-weight:700;text-decoration:none;padding:12px 26px;border-radius:8px}
-.vazio{text-align:center;color:var(--mut);padding:30px 0;grid-column:1/-1}
+.cat-esc{--c:var(--esc);--cb:var(--esc-bg)}.cat-casa{--c:var(--casa);--cb:var(--casa-bg)}.cat-via{--c:var(--via);--cb:var(--via-bg)}
+.vazio{text-align:center;color:var(--mut);padding:36px 0;grid-column:1/-1}
+.vazio button{margin-top:10px}
+
+.zap{position:relative;overflow:hidden;background:var(--tx);color:#fff;border-radius:18px;padding:28px 22px;text-align:center;margin:8px 0 28px}
+.zap::before{content:"";position:absolute;inset:-40% -10% auto auto;width:60%;height:180%;background:radial-gradient(closest-side,rgba(111,146,125,.45),transparent);pointer-events:none}
+.zap h2{margin:0 0 6px;font-size:21px;position:relative}.zap p{margin:0 0 16px;color:#d6d2cb;font-size:14px;position:relative}
+.zap a{position:relative;display:inline-block;background:#25d366;color:#fff;font-weight:700;text-decoration:none;padding:12px 26px;border-radius:999px;transition:transform .15s}
+.zap a:hover{transform:translateY(-1px)}
+.rodape-nota{text-align:center;font-size:12px;color:var(--mut)}
 .sup{background:#fffbe6;border:1px dashed #e0c200;padding:2px 6px;border-radius:4px;font-size:12px;color:#7a6400}
-footer{border-top:1px solid var(--ln);padding:20px 16px;font-size:12px;color:var(--mut);text-align:center}
-@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card .b{padding:10px}.num{color:var(--tx);font-size:13px;margin-right:4px}.ph{aspect-ratio:1/1;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mut);font-size:14px;text-align:center;padding:10px}.ph small{font-size:11px;margin-top:4px}.card h3{font-size:14px}.porque{display:none}.btn{padding:10px 6px;font-size:13px}.hero h1{font-size:24px}.selos{gap:4px 12px;font-size:12px}}
+footer{border-top:1px solid var(--ln);padding:22px 16px;font-size:12px;color:var(--mut);text-align:center;background:rgba(250,248,244,.85)}
+
+/* Janela de detalhes */
+dialog{border:0;padding:0;border-radius:20px;max-width:720px;width:calc(100% - 24px);background:var(--papel);color:var(--tx);box-shadow:0 30px 80px rgba(30,20,10,.25)}
+dialog::backdrop{background:rgba(29,29,31,.45);backdrop-filter:blur(3px)}
+dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes sobe{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.det{display:grid;grid-template-columns:1fr 1fr}
+.det .foto{cursor:default;aspect-ratio:auto;min-height:280px}
+.det .info{padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+.det h3{font-size:22px;margin:0;letter-spacing:-.3px}
+.det .porque{font-size:15px}
+.det .linha{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.det .b2{font-size:14px;padding:9px 14px}
+.fav-det svg{fill:none;stroke:currentColor;stroke-width:2}.fav-det.on{border-color:var(--casa);color:var(--casa)}.fav-det.on svg{fill:var(--casa)}
+.fechar{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-size:20px;line-height:1;z-index:2}
+.dica{font-size:12px;color:var(--mut)}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--tx);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.topo-btn{position:fixed;right:16px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--papel);box-shadow:var(--sombra);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;z-index:15;font-size:18px}
+.topo-btn.on{opacity:1;pointer-events:auto}
+
+@media(max-width:620px){
+  html{scroll-padding-top:120px}
+  .topo{gap:10px;padding:8px 12px}.topo .logo{height:30px}
+  .fav-topo span{display:none}
+  .subbarra{justify-content:flex-start;padding:0 8px}
+  .subbarra button{padding:8px 10px 10px;font-size:13px}
+  .hero{padding:28px 0 18px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card .b{padding:10px}.card h3{font-size:14px}.porque{display:none}.det .porque{display:block}
+  .btn{padding:10px 6px;font-size:13px}
+  .selos{gap:6px}.selos span{font-size:12px;padding:6px 9px}
+  .det{grid-template-columns:1fr}.det .foto{min-height:200px;aspect-ratio:16/10}
+  .coracao{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.card.revela{opacity:1;transform:none}}
 </style></head><body>
-<header><div class="wrap"><img src="img/logo.jpg" alt="HÔmega"><input id="busca" type="search" placeholder="Buscar achados..." aria-label="Buscar"></div></header>
+
+<header>
+  <div class="topo wrap">
+    <a href="#" aria-label="HÔmega, início"><img class="logo" src="img/logo.jpg" alt="HÔmega"></a>
+    <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="busca" type="search" placeholder="Buscar achados..." aria-label="Buscar achados" autocomplete="off"></label>
+    <button class="fav-topo" id="favTopo" type="button" aria-pressed="false" title="Ver meus favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Favoritos</span><b id="favQtd"></b></button>
+  </div>
+  <nav class="subbarra" id="tabs" aria-label="Categorias"></nav>
+</header>
 <div class="aviso">A HÔmega pode receber comissão pelas compras feitas nos links desta página, sem custo extra para você.</div>
+
 <main class="wrap">
-<div class="hero"><h1>Confiança em cada escolha.</h1><p>Achados de organização escolhidos a dedo. Um clique e você está no anúncio.</p></div>
-<div class="tabs" id="tabs"></div>
-<div class="selos"><span>✓ Nota mínima 4,5 nas lojas</span><span>✓ Links diretos para o anúncio</span><span>✓ Compra, entrega e troca pela loja</span></div>
-<div class="grid" id="grid"></div>
-<div class="zap"><h2>Receba 1 achado por dia</h2><p>Ofertas de organização no canal da HÔmega no WhatsApp. Sem spam, saia quando quiser.</p><a id="zap" href="#" target="_blank" rel="noopener">Entrar no canal</a></div>
-<p class="small" style="text-align:center;font-size:12px;color:var(--mut)">Preços consultados em <span id="data"></span> e podem mudar na loja. <span class="sup">⚠️ Produtos, preços, notas e links são de exemplo</span></p>
+  <section class="hero">
+    <div class="selo-marca"><i></i>Curadoria HÔmega</div>
+    <h1>Confiança em <span>cada escolha.</span></h1>
+    <p>Achados de organização escolhidos a dedo para escritório, casa e viagem. Um clique e você está no anúncio.</p>
+    <div class="acoes">
+      <a class="b1" href="#achados">Explorar achados</a>
+      <button class="b2" id="surpresa" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg>Me surpreenda</button>
+    </div>
+  </section>
+
+  <div class="selos"><span>Nota mínima 4,5 nas lojas</span><span>Links diretos para o anúncio</span><span>Compra, entrega e troca pela loja</span></div>
+
+  <div class="barra" id="achados">
+    <h2 id="titulo">Todos os achados<small id="qtd"></small></h2>
+    <select id="ordem" aria-label="Ordenar achados">
+      <option value="rel">Mais recomendados</option>
+      <option value="nota">Melhor nota</option>
+      <option value="menor">Menor preço</option>
+      <option value="maior">Maior preço</option>
+      <option value="aval">Mais avaliados</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <div class="zap"><h2>Receba 1 achado por dia</h2><p>Ofertas de organização no canal da HÔmega no WhatsApp. Sem spam, saia quando quiser.</p><a id="zap" href="#" target="_blank" rel="noopener">Entrar no canal</a></div>
+  <p class="rodape-nota">Preços consultados em <span id="data"></span> e podem mudar na loja. <span class="sup">⚠️ Produtos, preços, notas e links são de exemplo</span></p>
 </main>
+
 <footer>HÔmega · Confiança em cada escolha<br>Somos um site de recomendações. Não vendemos produtos: compra, entrega e troca são feitas pela loja escolhida. Contém links de afiliado. · <a href="privacidade.html">Política de privacidade</a></footer>
+
+<dialog id="janela" aria-labelledby="detNome"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<button class="topo-btn" id="sobe" type="button" aria-label="Voltar ao topo">↑</button>
 
 <!-- O Claude atualiza só este bloco de dados na rotina diária. -->
 <script id="dados" type="application/json">{"atualizado_em": "27/11/2026", "whatsapp": "https://whatsapp.com/channel/SEU-CANAL", "produtos": [{"id": "organizador-mesa", "nome": "Organizador de mesa em couro sintético", "categoria": "Escritório", "porque": "Tira cabos, canetas e post-its da mesa em 1 minuto.", "nota": 4.8, "avaliacoes": 1240, "ofertas": [{"loja": "Shopee", "preco": "R$ 89,90", "link": "https://s.shopee.com.br/SEU-LINK"}]}, {"id": "cesto-multiuso", "nome": "Kit 2 cestos organizadores de tecido", "categoria": "Casa e organização", "porque": "Armário e prateleira com cara de revista.", "nota": 4.7, "avaliacoes": 3580, "ofertas": [{"loja": "Shopee", "preco": "R$ 59,90", "link": "https://s.shopee.com.br/SEU-LINK"}]}, {"id": "necessaire-viagem", "nome": "Necessaire de viagem impermeável", "categoria": "Viagem e rotina", "porque": "Cabe tudo da rotina e não vaza na mala.", "nota": 4.8, "avaliacoes": 920, "ofertas": [{"loja": "Shopee", "preco": "R$ 49,90", "link": "https://s.shopee.com.br/SEU-LINK"}]}, {"id": "cesto-compacto", "nome": "Cesto organizador compacto com alças", "categoria": "Casa e organização", "porque": "Para banheiro, lavanderia e nichos pequenos.", "nota": 4.6, "avaliacoes": 610, "ofertas": [{"loja": "Shopee", "preco": "R$ 34,90", "link": "https://s.shopee.com.br/SEU-LINK"}]}, {"id": "organizador-estendido", "nome": "Organizador de mesa estendido", "categoria": "Escritório", "porque": "Mais espaço: celular, cadernos e material juntos.", "nota": 4.7, "avaliacoes": 455, "ofertas": [{"loja": "Shopee", "preco": "R$ 119,90", "link": "https://s.shopee.com.br/SEU-LINK"}]}]}</script>
 <script>
 const D=JSON.parse(document.getElementById('dados').textContent);
-const cats=['Todos','Escritório','Casa e organização','Viagem e rotina'];
-let cat='Todos',q='';
-document.getElementById('data').textContent=D.atualizado_em;
-document.getElementById('zap').href=D.whatsapp;
-const tabs=document.getElementById('tabs');
-cats.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{cat=c;render()};tabs.appendChild(b)});
-document.getElementById('busca').oninput=e=>{q=e.target.value.toLowerCase();render()};
-const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const $=id=>document.getElementById(id);
+const CATS=[
+  {nome:'Todos',cor:'var(--tx)'},
+  {nome:'Escritório',cls:'cat-esc',cor:'var(--esc)'},
+  {nome:'Casa e organização',cls:'cat-casa',cor:'var(--casa)'},
+  {nome:'Viagem e rotina',cls:'cat-via',cor:'var(--via)'}
+];
+const ICONES={
+  'cat-esc':'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="26" width="36" height="14" rx="3"/><path d="M12 26V16h8v10M24 26V12h6v14M34 26v-8h4v8"/></svg>',
+  'cat-casa':'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18h32l-3 22H11z"/><path d="M16 18c0-5 3.6-8 8-8s8 3 8 8M14 28h20"/></svg>',
+  'cat-via':'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="26" rx="4"/><path d="M19 14V9h10v5M18 22v10M30 22v10"/></svg>'
+};
+const clsCat=c=>(CATS.find(x=>x.nome===c)||{}).cls||'';
+let cat='Todos',q='',ordem='rel',soFav=false;
+let favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem('homega-favs')||'[]'))}catch(e){}
+
+$('data').textContent=D.atualizado_em;
+$('zap').href=D.whatsapp;
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const btnCls=l=>l.toLowerCase().includes('amazon')?'amazon':'shopee';
+const preco=p=>parseFloat(String(p.ofertas[0].preco).replace(/[^\d,]/g,'').replace(',','.'))||0;
+const numero=p=>D.produtos.indexOf(p)+1;
+const semAcento=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+/* Subbarra de categorias */
+const tabs=$('tabs');
+CATS.forEach(c=>{
+  const b=document.createElement('button');b.type='button';b.dataset.cat=c.nome;b.style.setProperty('--c',c.cor);
+  const n=c.nome==='Todos'?D.produtos.length:D.produtos.filter(p=>p.categoria===c.nome).length;
+  b.innerHTML=`<i></i>${esc(c.nome)}<small>${n}</small>`;
+  b.onclick=()=>{cat=c.nome;soFav=false;render();b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});irParaLista()};
+  tabs.appendChild(b);
+});
+$('busca').oninput=e=>{q=semAcento(e.target.value.trim());render()};
+$('ordem').onchange=e=>{ordem=e.target.value;render()};
+$('favTopo').onclick=()=>{soFav=!soFav;if(soFav)cat='Todos';render();irParaLista()};
+function irParaLista(){const t=$('achados').getBoundingClientRect().top;if(t>innerHeight*.45||t<0)$('achados').scrollIntoView({behavior:'smooth'})}
+
+function salvarFavs(){try{localStorage.setItem('homega-favs',JSON.stringify([...favs]))}catch(e){}$('favQtd').textContent=favs.size||''}
+function alternarFav(id,el){
+  favs.has(id)?favs.delete(id):favs.add(id);salvarFavs();
+  document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle('on',favs.has(id));b.setAttribute('aria-pressed',favs.has(id))});
+  if(el){el.classList.remove('pulsa');void el.offsetWidth;el.classList.add('pulsa')}
+  aviso(favs.has(id)?'Salvo nos favoritos':'Removido dos favoritos');
+  if(soFav)render();
+}
+const coracao=p=>`<button class="coracao${favs.has(p.id)?' on':''}" type="button" data-fav="${esc(p.id)}" aria-pressed="${favs.has(p.id)}" aria-label="Favoritar ${esc(p.nome)}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>`;
+const foto=(p,cls)=>p.img?`<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy">`:`<div class="ph">${ICONES[cls]||''}<small>foto do anúncio</small></div>`;
+const notaTxt=p=>`<span class="nota"><span class="estrela">★</span> <b>${String(p.nota).replace('.',',')}</b> (${p.avaliacoes.toLocaleString('pt-BR')} avaliações na ${esc(p.ofertas[0].loja)})</span>`;
+const botao=o=>`<a class="btn ${btnCls(o.loja)}" href="${esc(o.link)}" target="_blank" rel="sponsored nofollow noopener">Ver na ${esc(o.loja)}<small>${esc(o.preco)}</small></a>`;
+const outras=p=>{const a=p.ofertas.slice(1).map(x=>`<a href="${esc(x.link)}" target="_blank" rel="sponsored nofollow noopener">${esc(x.loja)} · ${esc(x.preco)}</a>`).join(' · ');return a?`<span class="alt">ou ${a}</span>`:''};
+
 function card(p){
-  const n=D.produtos.indexOf(p)+1;
-  const [o,...outras]=p.ofertas;
-  const alt=outras.map(x=>`<a href="${esc(x.link)}" target="_blank" rel="sponsored nofollow noopener">${esc(x.loja)} · ${esc(x.preco)}</a>`).join(' · ');
-  return `<article class="card">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy">`:`<div class="ph">${esc(p.categoria)}<small>foto do anúncio</small></div>`}<div class="b">
-  <span class="cat"><b class="num">#${n}</b> ${esc(p.categoria)}</span><h3>${esc(p.nome)}</h3><p class="porque">${esc(p.porque)}</p>
-  <span class="nota">★ <b>${String(p.nota).replace('.',',')}</b> (${p.avaliacoes.toLocaleString('pt-BR')} avaliações na ${esc(o.loja)})</span>
-  <a class="btn ${btnCls(o.loja)}" href="${esc(o.link)}" target="_blank" rel="sponsored nofollow noopener">Ver na ${esc(o.loja)}<small>${esc(o.preco)}</small></a>
-  ${alt?`<span class="alt">ou ${alt}</span>`:''}</div></article>`;
+  const cls=clsCat(p.categoria),n=numero(p);
+  return `<article class="card revela ${cls}" id="item-${n}">
+  <button class="foto" type="button" data-abre="${n}" aria-label="Ver detalhes de ${esc(p.nome)}">${foto(p,cls)}</button>
+  <span class="num">#${n}</span>${coracao(p)}
+  <div class="b"><span class="cat">${esc(p.categoria)}</span>
+  <h3><button type="button" data-abre="${n}">${esc(p.nome)}</button></h3><p class="porque">${esc(p.porque)}</p>
+  ${notaTxt(p)}${botao(p.ofertas[0])}${outras(p)}</div></article>`;
 }
+
 function render(){
-  [...tabs.children].forEach(b=>b.classList.toggle('on',b.textContent===cat));
-  const l=D.produtos.filter(p=>(cat==='Todos'||p.categoria===cat)&&(!q||p.nome.toLowerCase().includes(q)));
-  document.getElementById('grid').innerHTML=l.length?l.map(card).join(''):'<p class="vazio">Nenhum achado aqui ainda.</p>';
+  [...tabs.children].forEach(b=>b.classList.toggle('on',!soFav&&b.dataset.cat===cat));
+  $('favTopo').classList.toggle('on',soFav);$('favTopo').setAttribute('aria-pressed',soFav);
+  let l=D.produtos.filter(p=>(soFav?favs.has(p.id):(cat==='Todos'||p.categoria===cat))&&(!q||semAcento(p.nome+' '+p.porque+' '+p.categoria).includes(q)));
+  const ord={nota:(a,b)=>b.nota-a.nota,menor:(a,b)=>preco(a)-preco(b),maior:(a,b)=>preco(b)-preco(a),aval:(a,b)=>b.avaliacoes-a.avaliacoes}[ordem];
+  if(ord)l=[...l].sort(ord);
+  $('titulo').firstChild.textContent=soFav?'Meus favoritos':(cat==='Todos'?'Todos os achados':cat);
+  $('qtd').textContent=l.length===1?'1 achado':l.length+' achados';
+  $('grid').innerHTML=l.length?l.map(card).join(''):
+    `<div class="vazio">${soFav?'Você ainda não favoritou nenhum achado. Toque no coração de um item para guardar aqui.':'Nenhum achado com essa busca ainda.'}<br><button class="b2" type="button" id="limpar">Ver todos os achados</button></div>`;
+  const lp=$('limpar');if(lp)lp.onclick=()=>{cat='Todos';q='';soFav=false;$('busca').value='';render()};
+  revelar();
 }
-render();
+
+/* Animação de entrada dos cartões */
+const obs='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');obs.unobserve(e.target)}}),{threshold:.12}):null;
+function revelar(){document.querySelectorAll('.card.revela').forEach((c,i)=>{c.style.transitionDelay=Math.min(i,6)*50+'ms';obs?obs.observe(c):c.classList.add('visto')})}
+setTimeout(()=>document.querySelectorAll('.card.revela').forEach(c=>c.classList.add('visto')),2500);
+
+/* Cliques na grade */
+$('grid').addEventListener('click',e=>{
+  const f=e.target.closest('[data-fav]');if(f){alternarFav(f.dataset.fav,f);return}
+  const a=e.target.closest('[data-abre]');if(a)abrir(+a.dataset.abre);
+});
+
+/* Janela de detalhes, abre também por link: ...#item-3 */
+const jan=$('janela');
+function abrir(n,semHistorico){
+  const p=D.produtos[n-1];if(!p)return;
+  const cls=clsCat(p.categoria);
+  jan.className=cls;
+  jan.innerHTML=`<button class="fechar" type="button" aria-label="Fechar">×</button><div class="det ${cls}">
+  <div class="foto">${foto(p,cls)}</div>
+  <div class="info"><span class="cat">#${n} · ${esc(p.categoria)}</span><h3 id="detNome">${esc(p.nome)}</h3>
+  <p class="porque">${esc(p.porque)}</p>${notaTxt(p)}${botao(p.ofertas[0])}${outras(p)}
+  <div class="linha"><button class="b2 fav-det${favs.has(p.id)?' on':''}" type="button" data-fav="${esc(p.id)}" aria-pressed="${favs.has(p.id)}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Favoritar</button>
+  <button class="b2" type="button" id="compartilhar">Compartilhar</button></div>
+  <span class="dica">Você compra direto na loja. A HÔmega só indica.</span></div></div>`;
+  jan.querySelector('.fechar').onclick=()=>jan.close();
+  const cf=jan.querySelector('.fav-det');cf.onclick=()=>alternarFav(p.id,cf);
+  $('compartilhar').onclick=()=>compartilhar(p,n);
+  if(!jan.open)jan.showModal();
+  if(!semHistorico)history.replaceState(null,'','#item-'+n);
+}
+jan.addEventListener('close',()=>{if(location.hash.startsWith('#item-'))history.replaceState(null,'',location.pathname+location.search)});
+jan.addEventListener('click',e=>{if(e.target===jan)jan.close()});
+async function compartilhar(p,n){
+  const url=location.origin+location.pathname+'#item-'+n;
+  const dados={title:'HÔmega · '+p.nome,text:p.porque,url};
+  try{
+    if(navigator.share){await navigator.share(dados);return}
+    await navigator.clipboard.writeText(url);aviso('Link copiado');
+  }catch(e){if(e&&e.name!=='AbortError')aviso('Copie o link: '+url)}
+}
+
+/* Me surpreenda */
+$('surpresa').onclick=()=>{const n=1+Math.floor(Math.random()*D.produtos.length);abrir(n)};
+
+/* Avisos e botão de topo */
+let tAviso;function aviso(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tAviso);tAviso=setTimeout(()=>el.classList.remove('on'),1800)}
+addEventListener('scroll',()=>$('sobe').classList.toggle('on',scrollY>600),{passive:true});
+$('sobe').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+salvarFavs();render();
+const m=location.hash.match(/^#item-(\d+)$/);if(m)abrir(+m[1],true);
 </script>
 </body></html>

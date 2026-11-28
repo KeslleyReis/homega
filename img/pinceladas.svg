@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Pinceladas suaves inspiradas nos mockups da HÔmega (traço largo e seco). -->
+  <defs>
+    <filter id="seco" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.09" numOctaves="2" seed="7" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#seco)" fill="none" stroke-linecap="round">
+    <!-- traço principal, como a onda do banner -->
+    <path d="M-60 380 C 180 120, 360 120, 520 300 S 860 520, 1040 300 S 1300 60, 1520 120" stroke="#1f1f1f" stroke-width="64" opacity=".055"/>
+    <path d="M-60 400 C 180 150, 360 150, 520 320 S 860 540, 1040 320 S 1300 90, 1520 150" stroke="#1f1f1f" stroke-width="10" stroke-dasharray="180 40 90 30" opacity=".05"/>
+    <path d="M-60 352 C 180 100, 360 100, 520 282 S 860 500, 1040 282 S 1300 40, 1520 100" stroke="#1f1f1f" stroke-width="6" stroke-dasharray="120 60 40 20" opacity=".045"/>
+    <!-- traço de cor, sálvia -->
+    <path d="M980 860 C 1100 700, 1260 640, 1500 660" stroke="#7f9c8a" stroke-width="80" opacity=".16"/>
+    <path d="M990 890 C 1110 740, 1270 680, 1500 700" stroke="#7f9c8a" stroke-width="12" stroke-dasharray="140 50" opacity=".14"/>
+    <!-- traço de cor, argila -->
+    <path d="M-80 760 C 120 700, 260 820, 420 900" stroke="#c99476" stroke-width="70" opacity=".14"/>
+    <path d="M-80 730 C 120 670, 260 790, 420 870" stroke="#c99476" stroke-width="8" stroke-dasharray="90 40" opacity=".12"/>
+  </g>
+</svg>
