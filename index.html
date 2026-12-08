@@ -2,9 +2,8 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="p:domain_verify" content="c5122a4ce17a28021a5059fc79068b82"/><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HÔmega · Achados de organização</title>
 <meta name="description" content="Achados de organização para escritório, casa e viagem, escolhidos pela HÔmega. Um clique e você está no anúncio.">
-<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1c1b1a" media="(prefers-color-scheme: dark)">
-<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf8f4">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HÔmega">
 <meta property="og:locale" content="pt_BR">
@@ -260,35 +259,6 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
 .subbarra{--fe:0px;--fd:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fe),#000 calc(100% - var(--fd)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fe),#000 calc(100% - var(--fd)),transparent)}
 .subbarra.mais-esq{--fe:28px}.subbarra.mais-dir{--fd:28px}
 
-/* Modo escuro (5.2): profundidade com superfícies mais claras, não com sombras. Fotos ficam sempre na moldura branca. */
-@media (prefers-color-scheme:dark){
-  :root{
-    --tx:#ecebe8;--tx2:#c9c5be;--mut:#a29e97;--ln:rgba(255,255,255,.1);--ln2:rgba(255,255,255,.2);--bg:#1c1b1a;--papel:#262523;--areia:#302e2b;
-    --esc-bg:#25302f;--casa-bg:#352b25;--via-bg:#26302a;--vidro:rgba(48,46,43,.72);--vidro-forte:rgba(48,46,43,.88);--topo-bg:rgba(28,27,26,.78);
-    --sombra:0 0 0 1px rgba(255,255,255,.04);--brilho:rgba(255,255,255,.22)
-  }
-  @supports (color:oklch(0% 0 0)){
-    :root{
-      --tx:oklch(94% .004 85);--tx2:oklch(82% .01 80);--mut:oklch(70% .01 80);--bg:oklch(20.5% .004 70);--papel:oklch(25% .005 70);--areia:oklch(29% .007 70);
-      --esc:oklch(70% .05 225);--casa:oklch(72% .08 45);--via:oklch(72% .055 155);
-      --esc-bg:oklch(27% .015 225);--casa-bg:oklch(27% .02 50);--via-bg:oklch(27% .015 155);
-    }
-  }
-  body::before{opacity:.35}
-  .card:hover,.ordem-lista,dialog{background:var(--areia)}
-  .card:hover{box-shadow:none}
-  .ordem-lista{box-shadow:none;border-color:var(--ln2)}
-  dialog{box-shadow:none;outline:1px solid var(--ln2)}
-  .selos span{background:var(--vidro)}
-  .zap{background:var(--areia)}
-  .ordem-lista li[aria-selected=true] i{color:var(--bg)}
-  .topo .logo{mix-blend-mode:screen;filter:invert(1) contrast(1.6)}
-  .b1{background:var(--tx);color:var(--bg);border-color:var(--tx)}
-  .btn.embreve{background:#5a5650}
-  .foto .moldura{box-shadow:0 0 0 4px rgba(255,255,255,.08)}
-  .fav-topo b{color:#1c1b1a}
-  .subbarra button.on small{color:var(--bg)}
-}
 
 /* Menos transparência pedida pelo sistema: vidro vira superfície sólida */
 @media (prefers-reduced-transparency:reduce){
@@ -306,7 +276,6 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
   dialog.arrastando{transition:none!important}
   dialog.solta{transition:transform .25s var(--ease)}
 }
-@media(max-width:620px) and (prefers-color-scheme:dark){.alca::before{background:rgba(255,255,255,.3)}}
 
 /* Movimento reduzido (inclui o Modo de Pouca Energia quando o sistema também reduz movimento): tudo funciona, sem animação */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.card.revela{opacity:1;transform:none}.foto .moldura img{opacity:1}.hero h1{clip-path:none}}
