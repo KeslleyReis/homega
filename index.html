@@ -3,6 +3,7 @@
 <title>HÔmega · Achados de organização</title>
 <meta name="description" content="Achados de organização para escritório, casa e viagem, escolhidos pela HÔmega. Um clique e você está no anúncio.">
 <meta name="theme-color" content="#faf8f4">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HÔmega">
 <meta property="og:locale" content="pt_BR">
@@ -19,9 +20,10 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <style>
 :root{
-  --tx:#1d1d1f;--mut:#6c6a66;--ln:#e8e4dc;--bg:#faf8f4;--papel:#fff;--areia:#f1ece3;
+  --tx:#1d1d1f;--tx2:#47443f;--mut:#6c6a66;--ln:rgba(80,60,30,.13);--ln2:rgba(80,60,30,.24);--bg:#faf8f4;--papel:#fff;--areia:#f1ece3;
+  --vidro:rgba(255,255,255,.72);--vidro-forte:rgba(255,255,255,.9);--topo-bg:rgba(250,248,244,.78);--moldura:#fff;--brilho:rgba(255,255,255,.35);
   --esc:#5f8494;--esc-bg:#e7eff2;--casa:#bf8467;--casa-bg:#f6ebe3;--via:#6f927d;--via-bg:#e6efe9;
-  --shopee:#ee4d2d;--amazon:#232f3e;--raio:14px;--sombra:0 1px 2px rgba(40,30,20,.05),0 6px 18px rgba(40,30,20,.06)
+  --shopee:#ee4d2d;--amazon:#232f3e;--raio:16px;--ease:cubic-bezier(.2,.8,.2,1);--sombra:0 1px 2px rgba(40,30,20,.05),0 6px 18px rgba(40,30,20,.06)
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:130px}
@@ -31,16 +33,20 @@ a{color:inherit}button{font:inherit;color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 
 /* Topo: barra de pesquisa + subbarra de categorias */
-header{position:sticky;top:0;z-index:20;background:rgba(250,248,244,.9);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--ln)}
+header{position:sticky;top:0;z-index:20;background:var(--topo-bg);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--ln)}
 .topo{display:flex;align-items:center;gap:14px;padding:10px 16px}
 .topo .logo{height:34px;display:block;border-radius:6px;mix-blend-mode:multiply}
+.topo>a{border-radius:8px}
 .busca{flex:1;min-width:0;position:relative}
 .busca svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--mut)}
 .busca input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--ln);border-radius:999px;font:inherit;font-size:15px;background:var(--papel);transition:border-color .2s,box-shadow .2s}
-.busca input:focus{outline:none;border-color:#cfc6b8;box-shadow:0 0 0 4px rgba(191,132,103,.12)}
+.busca input:focus{outline:none;border-color:var(--ln2);box-shadow:0 0 0 4px rgba(191,132,103,.12)}
 .fav-topo{position:relative;border:1px solid var(--ln);background:var(--papel);border-radius:999px;padding:8px 12px;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;white-space:nowrap}
 .fav-topo svg{width:17px;height:17px}.fav-topo.on{border-color:var(--casa);color:var(--casa)}
-.fav-topo b{font-size:12px;background:var(--casa);color:#fff;border-radius:999px;padding:0 6px;min-width:18px;text-align:center}
+.fav-topo b{font-size:12px;background:var(--casa);color:#fff;transition:transform .25s var(--ease)}
+.fav-topo b.conta{animation:conta .35s var(--ease)}
+@keyframes conta{40%{transform:scale(1.35)}}
+.fav-topo b{display:inline-block;border-radius:999px;padding:0 6px;min-width:18px;text-align:center}
 .fav-topo b:empty{display:none}
 
 .subbarra{display:flex;justify-content:center;gap:6px;overflow-x:auto;padding:2px 16px 0;scrollbar-width:none}
@@ -56,7 +62,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(250,248,244,.9);backdrop
 .subbarra button.on::after{transform:scaleX(1)}
 .subbarra button.on small{background:var(--c);color:#fff}
 
-.aviso{font-size:12px;color:var(--mut);text-align:center;padding:7px 12px;background:rgba(241,236,227,.7)}
+.aviso{font-size:12px;color:var(--mut);text-align:center;padding:7px 12px;background:color-mix(in oklab,var(--areia) 70%,transparent)}
 
 /* Destaque */
 .hero{text-align:center;position:relative;display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .35s,padding .45s;padding:44px 0 22px}
@@ -78,7 +84,7 @@ main{padding-top:18px}
 .b2 svg{width:16px;height:16px}
 
 .selos{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 18px}
-.selos span{font-size:13px;color:var(--tx);background:rgba(255,255,255,.75);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;display:flex;gap:7px;align-items:center}
+.selos span{font-size:13px;color:var(--tx);background:var(--vidro);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;display:flex;gap:7px;align-items:center}
 .selos span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--via)}
 .selos span:nth-child(2)::before{background:var(--esc)}.selos span:nth-child(3)::before{background:var(--casa)}
 
@@ -88,13 +94,13 @@ main{padding-top:18px}
 .barra h2 small{font-size:13px;font-weight:400;color:var(--mut);margin-left:6px}
 .ordem{position:relative}
 .ordem-btn{display:flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--papel);border-radius:999px;padding:8px 12px 8px 16px;font-size:14px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
-.ordem-btn:hover,.ordem-btn[aria-expanded=true]{border-color:#cfc6b8;box-shadow:var(--sombra)}
+.ordem-btn:hover,.ordem-btn[aria-expanded=true]{border-color:var(--ln2);box-shadow:var(--sombra)}
 .ordem-rot{color:var(--mut)}
 .ordem-btn svg{width:16px;height:16px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .ordem-btn[aria-expanded=true] svg{transform:rotate(180deg)}
-.ordem-lista{position:absolute;right:0;top:calc(100% + 8px);z-index:12;list-style:none;margin:0;padding:6px;min-width:220px;background:var(--papel);border:1px solid var(--ln);border-radius:14px;box-shadow:0 14px 40px rgba(40,30,20,.14);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:top right;transition:opacity .22s,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
+.ordem-lista{position:absolute;right:0;top:calc(100% + 8px);z-index:12;--r:14px;--p:6px;list-style:none;margin:0;padding:var(--p);min-width:220px;background:var(--papel);border:1px solid var(--ln);border-radius:var(--r);box-shadow:0 14px 40px rgba(40,30,20,.14);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:top right;transition:opacity .22s,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
 .ordem.aberta .ordem-lista{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.ordem-lista li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;font-size:14px;cursor:pointer;transition:background .15s}
+.ordem-lista li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:calc(var(--r) - var(--p));font-size:14px;cursor:pointer;transition:background .15s}
 .ordem-lista li i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--areia);color:var(--mut);transition:background .2s,color .2s}
 .ordem-lista li:hover,.ordem-lista li.foco{background:var(--areia)}
 .ordem-lista li[aria-selected=true]{font-weight:600}
@@ -105,13 +111,14 @@ main{padding-top:18px}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:18px;padding-bottom:34px}
 .card{--c:var(--tx);--cb:var(--areia);position:relative;background:var(--papel);border:1px solid var(--ln);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
-.card:hover{transform:translateY(-4px);box-shadow:var(--sombra);border-color:#ddd5c8}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sombra);border-color:var(--ln2)}
 .card.revela{opacity:0;transform:translateY(14px)}
 .card.visto{opacity:1;transform:none;transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .foto{position:relative;aspect-ratio:1/1;background:var(--cb);cursor:pointer;overflow:hidden;border:0;padding:0;width:100%;display:block}
 .foto .pincel{position:absolute;left:8%;right:8%;top:14%;bottom:10%;background:var(--c);opacity:.22;border-radius:46% 54% 42% 58%/55% 45% 58% 42%;transform:rotate(-6deg);transition:transform .5s}
-.foto .moldura{position:absolute;inset:11%;background:#fff;border-radius:16px;box-shadow:0 10px 26px rgba(60,45,35,.14),0 0 0 4px rgba(255,255,255,.7);overflow:hidden;display:block;transition:transform .5s}
-.foto .moldura img{width:100%;height:100%;object-fit:contain;display:block}
+.foto .moldura{position:absolute;inset:11%;background:var(--moldura);border-radius:16px;box-shadow:0 10px 26px rgba(60,45,35,.14),0 0 0 4px rgba(255,255,255,.7);overflow:hidden;display:block;transition:transform .5s}
+.foto .moldura img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply;opacity:0;transition:opacity .4s}
+.foto .moldura.ok img{opacity:1}
 .foto .moldura.sem{display:none}
 .foto .fonte{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);font-size:10px;letter-spacing:.04em;color:var(--mut);white-space:nowrap}
 .card:hover .foto .moldura{transform:translateY(-3px) scale(1.02)}.card:hover .foto .pincel{transform:rotate(-3deg) scale(1.04)}
@@ -120,22 +127,25 @@ main{padding-top:18px}
 .ph svg{width:54px;height:54px;opacity:.75;transition:transform .4s}
 .card:hover .ph svg{transform:rotate(-4deg) scale(1.06)}
 .ph small{color:var(--mut);font-size:11px}
-.num{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);border-radius:999px;font-size:12px;font-weight:700;padding:3px 9px}
-.coracao{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;transition:transform .2s}
-.coracao svg{width:18px;height:18px;fill:none;stroke:var(--tx);stroke-width:2;transition:fill .2s,stroke .2s}
+.num{position:absolute;left:10px;top:10px;background:var(--vidro);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--tx);border-radius:999px;font-size:12px;font-weight:700;padding:3px 9px}
+.coracao{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:var(--vidro);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;transition:transform .2s}
+.coracao svg{width:18px;height:18px;fill:none;stroke:var(--tx);stroke-width:1.9;transition:fill .2s,stroke .2s}
 .coracao:hover{transform:scale(1.1)}
 .coracao.on svg{fill:var(--casa);stroke:var(--casa)}
 .coracao.pulsa{animation:pulsa .4s}
 @keyframes pulsa{50%{transform:scale(1.3)}}
+/* Blur na troca de ícone (5.3): o ícone desfoca e volta já no novo estado */
+.troca svg{animation:troca .38s var(--ease)}
+@keyframes troca{0%{filter:blur(0)}35%{filter:blur(3px);transform:scale(.72);opacity:.5}100%{filter:blur(0)}}
 .card .b{padding:13px 15px 15px;display:flex;flex-direction:column;gap:6px;flex:1}
 .cat{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--c);font-weight:600;display:flex;align-items:center;gap:6px}
 .cat::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
 .card h3{font-size:16px;margin:0;line-height:1.3}
 .card h3 button{all:unset;cursor:pointer}
 .card h3 button:hover{text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:3px}
-.porque{font-size:14px;color:#47443f;margin:0}
+.porque{font-size:14px;color:var(--tx2);margin:0}
 .nota{font-size:13px;color:var(--mut)}.nota b{color:var(--tx)}.estrela{color:#e0a43a}
-.btn{display:block;text-align:center;color:#fff;font-weight:700;text-decoration:none;padding:11px;border-radius:10px;margin-top:auto;font-size:15px;transition:filter .2s,transform .15s}
+.btn{position:relative;overflow:hidden;display:block;text-align:center;color:#fff;font-weight:700;text-decoration:none;padding:11px;border-radius:10px;margin-top:auto;font-size:15px;transition:filter .2s,transform .15s}
 .btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
 .btn small{display:block;font-weight:500;font-size:13px;opacity:.92}
 .btn.shopee{background:var(--shopee)}.btn.amazon{background:var(--amazon)}
@@ -147,14 +157,16 @@ main{padding-top:18px}
 .vazio button{margin-top:10px}
 
 .zap{position:relative;overflow:hidden;background:var(--tx);color:#fff;border-radius:18px;padding:28px 22px;text-align:center;margin:8px 0 28px}
-.zap::before{content:"";position:absolute;inset:-40% -10% auto auto;width:60%;height:180%;background:radial-gradient(closest-side,rgba(111,146,125,.45),transparent);pointer-events:none}
+.zap::before{content:"";position:absolute;inset:-40% -10% auto auto;width:60%;height:180%;background:radial-gradient(closest-side,rgba(111,146,125,.45),transparent);background:radial-gradient(closest-side in oklch,oklch(62% .05 155 / .45),oklch(62% .05 155 / 0));pointer-events:none}
 .zap h2{margin:0 0 6px;font-size:21px;position:relative}.zap p{margin:0 0 16px;color:#d6d2cb;font-size:14px;position:relative}
 .zap a{position:relative;display:inline-block;background:#25d366;color:#fff;font-weight:700;text-decoration:none;padding:12px 26px;border-radius:999px;transition:transform .15s}
 .zap a:hover{transform:translateY(-1px)}
-footer{border-top:1px solid var(--ln);padding:22px 16px;font-size:12px;color:var(--mut);text-align:center;background:rgba(250,248,244,.85)}
+footer{border-top:1px solid var(--ln);padding:22px 16px calc(22px + env(safe-area-inset-bottom));font-size:12px;color:var(--mut);text-align:center;background:var(--topo-bg)}
 
 /* Janela de detalhes */
-dialog{border:0;padding:0;border-radius:20px;max-width:720px;width:calc(100% - 24px);background:var(--papel);color:var(--tx);box-shadow:0 30px 80px rgba(30,20,10,.25)}
+dialog{--r:20px;border:0;padding:0;border-radius:var(--r);max-width:720px;width:calc(100% - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;background:var(--papel);color:var(--tx);box-shadow:0 30px 80px rgba(30,20,10,.25)}
+html:has(dialog[open]){overflow:hidden}
+.alca{display:none}
 dialog::backdrop{background:rgba(29,29,31,.45);backdrop-filter:blur(3px)}
 dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes sobe{from{opacity:0;transform:translateY(16px) scale(.98)}}
@@ -166,12 +178,14 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
 .det .linha{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .det .b2{font-size:14px;padding:9px 14px}
 .fav-det svg{fill:none;stroke:currentColor;stroke-width:2}.fav-det.on{border-color:var(--casa);color:var(--casa)}.fav-det.on svg{fill:var(--casa)}
-.fechar{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-size:20px;line-height:1;z-index:2}
+.fechar{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:var(--vidro);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--tx);cursor:pointer;font-size:20px;line-height:1;z-index:2;transition:transform .2s}
+.fechar:hover{transform:rotate(90deg)}
 .dica{font-size:12px;color:var(--mut)}
 
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--tx);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.topo-btn{position:fixed;right:16px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--papel);box-shadow:var(--sombra);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;z-index:15;font-size:18px}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px) scale(.96);background:rgba(29,29,31,.86);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);color:#fff;padding:10px 18px 10px 14px;border-radius:999px;font-size:14px;opacity:0;filter:blur(4px);pointer-events:none;transition:opacity .25s,transform .3s var(--ease),filter .3s;z-index:50;display:flex;align-items:center;gap:8px;max-width:calc(100% - 32px)}
+.toast::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--via);font-size:12px;font-weight:700;flex:none}
+.toast.on{opacity:1;transform:translate(-50%,0);filter:none}
+.topo-btn{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--vidro-forte);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--tx);box-shadow:var(--sombra);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;z-index:15;font-size:18px}
 .so-cel{display:none}
 .fim-cel{text-align:center;margin:0 0 22px}.fim-cel .selos{margin-bottom:12px}
 .topo-btn.on{opacity:1;pointer-events:auto}
@@ -197,15 +211,82 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
   .det{grid-template-columns:1fr}.det .foto{min-height:200px;aspect-ratio:16/10}
   .coracao{width:32px;height:32px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.card.revela{opacity:1;transform:none}}
+/* ===== Revisão de UX/UI (dez/2026) ===== */
+/* Paleta em OKLCH (5.2): mesmo brilho percebido nas três cores de nicho. Navegador antigo usa os hexadecimais acima. */
+@supports (color:oklch(0% 0 0)){
+  :root{
+    --tx:oklch(22% .005 285);--tx2:oklch(40% .012 75);--mut:oklch(52% .01 75);--bg:oklch(98.2% .006 85);--areia:oklch(94.5% .014 80);
+    --esc:oklch(58% .045 225);--casa:oklch(65% .085 45);--via:oklch(62% .05 155);
+    --esc-bg:oklch(94.5% .012 225);--casa-bg:oklch(94.5% .02 50);--via-bg:oklch(94.5% .015 155);
+  }
+}
+
+/* Foco visível só para teclado */
+:where(a,button,input,[tabindex]):focus-visible{outline:2px solid var(--casa);outline-offset:2px}
+.busca input:focus-visible{outline:none}
+
+/* Pressionar (MicroKit/Bencho "Press"): o botão afunda um pouco ao toque */
+.b1:active,.b2:active,.btn:active,.fav-topo:active,.ordem-btn:active,.topo-btn:active,.subbarra button:active{transform:scale(.97)}
+.coracao:active{transform:scale(.9)}
+
+/* Hero: revelação do título em tira e destaque colorido varrendo (Details "Strip Text Reveal" e "Reveal Text with Color") */
+.hero h1{animation:tira .8s var(--ease) backwards}
+.hero h1 span::after{transform-origin:left center;animation:cor .7s .45s var(--ease) both}
+.hero p,.hero .sub-cel{animation:surge .6s .25s var(--ease) both}
+@keyframes tira{from{clip-path:inset(0 -5% 100% -5%);transform:translateY(.35em)}to{clip-path:inset(-20% -5% -20% -5%)}}
+@keyframes cor{from{transform:rotate(-1deg) scaleX(0)}to{transform:rotate(-1deg) scaleX(1)}}
+@keyframes surge{from{opacity:0;transform:translateY(8px)}}
+
+/* Gradient Sweep (Details) no botão principal e nos botões de loja: um brilho atravessa no hover */
+.b1{position:relative;overflow:hidden}
+.b1::after,.btn:not(.embreve)::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,var(--brilho) 50%,transparent 70%);background:linear-gradient(100deg in oklch,transparent 30%,var(--brilho) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.b1:hover::after,.btn:not(.embreve):hover::after{transition:transform .7s var(--ease);transform:translateX(120%)}
+
+/* Skeleton loader (4.2): a moldura pulsa em cinza enquanto a foto do anúncio carrega */
+.foto .moldura::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#eeeae4 40%,#f8f6f2 50%,#eeeae4 60%) 0 0/250% 100%;background:linear-gradient(100deg in oklch,oklch(93.5% .008 80) 40%,oklch(97.5% .004 80) 50%,oklch(93.5% .008 80) 60%) 0 0/250% 100%;animation:esqueleto 1.3s linear infinite;transition:opacity .3s}
+.foto .moldura.ok::before{opacity:0;animation:none}
+@keyframes esqueleto{to{background-position:-150% 0}}
+
+/* Tooltip (4.2): rótulo nos botões só com ícone, apenas em aparelhos com mouse */
+@media (hover:hover) and (pointer:fine){
+  #compartilhar{position:relative}
+  [data-dica]::after{content:attr(data-dica);position:absolute;top:calc(100% + 8px);right:0;white-space:nowrap;font-size:12px;font-weight:500;line-height:1;padding:7px 9px;border-radius:8px;background:rgba(29,29,31,.88);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s,transform .2s var(--ease);z-index:30}
+  [data-dica]:hover::after,[data-dica]:focus-visible::after{opacity:1;transform:none;transition-delay:.35s}
+  .topo-btn[data-dica]::after{top:auto;bottom:calc(100% + 8px)}
+}
+
+/* Máscara de fade no carrossel de categorias (5.3): as bordas somem aos poucos onde ainda tem mais para rolar */
+.subbarra{--fe:0px;--fd:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fe),#000 calc(100% - var(--fd)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fe),#000 calc(100% - var(--fd)),transparent)}
+.subbarra.mais-esq{--fe:28px}.subbarra.mais-dir{--fd:28px}
+
+
+/* Menos transparência pedida pelo sistema: vidro vira superfície sólida */
+@media (prefers-reduced-transparency:reduce){
+  header,.num,.coracao,.fechar,.toast,.topo-btn,[data-dica]::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  :root{--vidro:var(--papel);--vidro-forte:var(--papel);--topo-bg:var(--bg)}
+}
+
+/* Celular: a janela de detalhes vira uma folha que sobe de baixo e fecha arrastando para baixo (Bencho "Swipe/Drag") */
+@media(max-width:620px){
+  dialog{margin:auto 0 0;width:100%;max-width:none;border-radius:var(--r) var(--r) 0 0;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);padding-bottom:env(safe-area-inset-bottom)}
+  dialog[open]{animation:folha .35s var(--ease)}
+  @keyframes folha{from{transform:translateY(100%)}}
+  .alca{display:block;position:sticky;top:0;z-index:3;height:22px;margin-bottom:-22px;touch-action:none;cursor:grab}
+  .alca::before{content:"";display:block;width:40px;height:5px;border-radius:5px;background:rgba(0,0,0,.22);margin:8px auto 0}
+  dialog.arrastando{transition:none!important}
+  dialog.solta{transition:transform .25s var(--ease)}
+}
+
+/* Movimento reduzido (inclui o Modo de Pouca Energia quando o sistema também reduz movimento): tudo funciona, sem animação */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.card.revela{opacity:1;transform:none}.foto .moldura img{opacity:1}.hero h1{clip-path:none}}
 </style></head><body>
 
 <header>
   <div class="topo wrap">
     <a href="#" aria-label="HÔmega, início"><img class="logo" src="img/logo.jpg" alt="HÔmega"></a>
-    <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="busca" type="search" placeholder="Buscar achados..." aria-label="Buscar achados" autocomplete="off"></label>
-    <button class="fav-topo" id="favTopo" type="button" aria-pressed="false" title="Ver meus favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Favoritos</span><b id="favQtd"></b></button>
+    <button class="fav-topo" id="favTopo" type="button" aria-pressed="false" data-dica="Ver meus favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Favoritos</span><b id="favQtd"></b></button>
   </div>
   <nav class="subbarra" id="tabs" aria-label="Categorias"></nav>
 </header>
@@ -222,7 +303,7 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
   <div class="selos so-pc"><span>Nota mínima 4,5 nas lojas</span><span>Links diretos para o anúncio</span><span>Compra, entrega e troca pela loja</span></div>
   <div class="acoes">
     <a class="b1" href="#achados" id="explorar">Explorar achados</a>
-    <button class="b2" id="surpresa" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg>Me surpreenda</button>
+    <button class="b2" id="surpresa" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg>Me surpreenda</button>
   </div>
 
   <div class="barra" id="achados">
@@ -243,7 +324,7 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
 
   <div class="fim-cel so-cel" id="fimCel">
     <div class="selos"><span>Nota mínima 4,5 nas lojas</span><span>Links diretos para o anúncio</span><span>Compra, entrega e troca pela loja</span></div>
-    <button class="b2" type="button" id="surpresa2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg>Me surpreenda</button>
+    <button class="b2" type="button" id="surpresa2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg>Me surpreenda</button>
   </div>
   <div class="zap" id="zap-bloco" hidden><h2>Receba 1 achado por dia</h2><p>Ofertas de organização no canal da HÔmega no WhatsApp. Sem spam, saia quando quiser.</p><a id="zap" href="#" target="_blank" rel="noopener">Entrar no canal</a></div>
 </main>
@@ -251,8 +332,8 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
 <footer>HÔmega · Confiança em cada escolha<br>Somos um site de recomendações. Não vendemos produtos: compra, entrega e troca são feitas pela loja escolhida. Contém links de afiliado. · <a href="privacidade.html">Política de privacidade</a></footer>
 
 <dialog id="janela" aria-labelledby="detNome"></dialog>
-<div class="toast" id="toast" role="status"></div>
-<button class="topo-btn" id="sobe" type="button" aria-label="Voltar ao topo">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="topo-btn" id="sobe" type="button" aria-label="Voltar ao topo" data-dica="Voltar ao topo">↑</button>
 
 <!-- O Claude atualiza só este bloco de dados na rotina diária. -->
 <script id="dados" type="application/json">{"atualizado_em": "01/12/2026", "whatsapp": "https://whatsapp.com/channel/SEU-CANAL", "whatsapp_ativo": false, "produtos": [{"id": "organizador-acrilico-gaveta", "nome": "Kit 21 organizadores de acrílico para gaveta", "categoria": "Casa e organização", "porque": "Gaveta bagunçada vira gaveta arrumada em minutos, com 4 tamanhos de módulo.", "nota": 4.9, "avaliacoes": 9800, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 69,90", "link": "https://s.shopee.com.br/3VmGLxFisp"}], "detalhes": ["21 peças em 4 tamanhos: 3 de 17×23 cm, 6 de 8×23 cm, 6 de 8×11 cm e 6 de 8,5×7,5 cm, todas com 6 cm de altura", "Acrílico, nas versões cristal (transparente) e fumê", "O anúncio indica uso em cozinha, escritório, closet, maquiagem e ferramentas"], "img": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m1q3md3o9eay12"}, {"id": "colmeia-gavetas", "nome": "Kit colmeia organizadora de gavetas P, M, G e GG", "categoria": "Casa e organização", "porque": "Cada peça em um nicho: gaveta de roupa que fica arrumada depois de aberta.", "nota": 4.9, "avaliacoes": 16800, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 72,51", "link": "https://s.shopee.com.br/1gKcAaMhbU"}], "detalhes": ["Colmeia com 10 nichos; tamanho P de 10×12×35 cm e M de 10×15×35 cm (altura × largura × comprimento)", "Versões em TNT ou plástico, com tamanhos até GG", "Kits com 2, 3, 5 ou 10 unidades"], "img": "https://down-br.img.susercontent.com/file/br-11134207-81z1k-me36ldh7ufb49d"}, {"id": "cabides-veludo", "nome": "Kit 50 cabides de veludo antideslizantes", "categoria": "Casa e organização", "porque": "Armário com cara de loja: cabides finos e iguais, e a roupa não escorrega.", "nota": 5.0, "avaliacoes": 11000, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 59,89", "link": "https://s.shopee.com.br/1qe2MtM4GX"}], "detalhes": ["50 cabides de veludo, modelo slim (ultrafino) adulto", "Gancho giratório 360°", "Indicados para blusas, camisas, vestidos e casacos"], "img": "https://down-br.img.susercontent.com/file/br-11134207-820ls-mlmd9hzb3bie1b"}, {"id": "sacos-vacuo", "nome": "Kit sacos a vácuo grandes para edredom e roupa", "categoria": "Casa e organização", "porque": "Edredom e roupa de frio ocupam bem menos espaço no armário e na mala.", "nota": 4.9, "avaliacoes": 14100, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 25,99", "link": "https://s.shopee.com.br/1LhllyNyHS"}], "detalhes": ["Tamanhos 50×60 cm (roupas), 60×80 cm (toalhas e volumosas) e 70×110 cm (edredons e travesseiros)", "Material PE + PA, reutilizável; o anúncio fala em até 75% menos volume", "Funciona com aspirador doméstico; há versão sem bomba e com bomba manual"], "img": "https://down-br.img.susercontent.com/file/br-11134207-820lc-mnnok8rxoj5s31"}, {"id": "guia-cabos-mesa", "nome": "Guia de cabos para baixo da mesa", "categoria": "Escritório", "porque": "Os fios pendurados somem para baixo da mesa e o setup fica limpo.", "nota": 4.9, "avaliacoes": 6300, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 40,85", "link": "https://s.shopee.com.br/1W1ByHNKwV"}], "detalhes": ["Plástico ABS com acabamento texturizado", "Kit de 2 módulos (0,5 m) ou 4 módulos (1 m)", "Fixa com fita dupla face e tem reforço com parafusos, que vêm no kit"], "img": "https://down-br.img.susercontent.com/file/br-11134207-7r98q-llk1coc7wvti8a"}, {"id": "necessaires-transparentes", "nome": "Kit 3 necessaires transparentes", "categoria": "Viagem e rotina", "porque": "Vê o que tem dentro sem abrir: mala organizada e conferência rápida.", "nota": 4.9, "avaliacoes": 5500, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 29,61", "link": "https://s.shopee.com.br/2LaIxs5UDF"}], "detalhes": ["3 tamanhos: P 12×20,5×7,5 cm, M 14,5×25,5×9,5 cm e G 21×30×10 cm", "PVC flexível e transparente, com zíper", "As três vêm juntas no kit"], "img": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mbc0ejcpfclr42"}, {"id": "suporte-notebook", "nome": "Suporte ajustável para notebook de 10 a 17\"", "categoria": "Escritório", "porque": "A tela sobe para a altura dos olhos e a mesa fica mais livre.", "nota": 4.9, "avaliacoes": 2900, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 53,89", "link": "https://s.shopee.com.br/2BGslZ67YE"}], "detalhes": ["Liga de alumínio; altura ajustável de 15 a 25 cm", "Gira 360° na horizontal; base de 20×20 cm antiderrapante", "Para notebooks de até 17\" e tablets; suporte pesa 850 g"], "img": "https://down-br.img.susercontent.com/file/cn-11134207-7ras8-mbw4rrfgfcrd10"}, {"id": "organizador-mala-7", "nome": "Kit 7 organizadores de mala", "categoria": "Viagem e rotina", "porque": "Cada tipo de roupa em uma bolsa: abre a mala e acha tudo.", "nota": 4.9, "avaliacoes": 1200, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 29,00", "link": "https://s.shopee.com.br/20xSZG6ktD"}], "detalhes": ["7 peças; a maior mede 42×30×12 cm", "Poliéster com zíper reforçado", "Tamanhos variados para roupas, sapatos e itens pequenos"], "img": "https://down-br.img.susercontent.com/file/br-11134207-81z1k-met3qxv4tlvkf4"}, {"id": "apoio-pes", "nome": "Apoio para os pés inclinável", "categoria": "Escritório", "porque": "Pés apoiados e inclinação regulável para quem passa o dia sentado.", "nota": 4.9, "avaliacoes": 11300, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 59,90", "link": "https://s.shopee.com.br/W8emVCSvw"}], "detalhes": ["Polipropileno, suporta 20 kg", "Inclinação regulável de até cerca de 20 graus", "Mede 47 cm de comprimento, 30 cm de largura e 11 cm de altura na base"], "img": "https://down-br.img.susercontent.com/file/br-11134207-81z1k-mg6lol4hbv9h03"}, {"id": "porta-passaporte", "nome": "Porta-passaporte e organizador de documentos", "categoria": "Viagem e rotina", "porque": "Passaporte, cartões e passagens juntos em um só lugar na viagem.", "nota": 4.9, "avaliacoes": 3700, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 29,90", "link": "https://s.shopee.com.br/LpEaCD6Gv"}], "detalhes": ["Várias divisórias internas, segundo as avaliações", "O anúncio descreve como à prova d'água", "Várias cores, como rosa e verde"], "img": "https://down-br.img.susercontent.com/file/br-11134207-81ztc-mjnlm2xqurcz8b"}, {"id": "sapateira-9-andares", "nome": "Sapateira vertical de 9 andares", "categoria": "Casa e organização", "porque": "Até 27 pares em pé, ocupando pouco chão.", "nota": 4.9, "avaliacoes": 16900, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 39,99", "link": "https://s.shopee.com.br/9zzk5zoD53"}], "detalhes": ["Até 27 pares, em 9 andares", "158 cm de altura, 30 cm de largura e 60 cm de profundidade", "Tubos de aço com encaixes de plástico e bases de tecido; vem com manual de montagem"], "img": "https://down-br.img.susercontent.com/file/sg-11134201-7rdvo-mcb1mf1khcohec"}, {"id": "caixa-algodao-linho", "nome": "Caixa organizadora dobrável de algodão e linho", "categoria": "Casa e organização", "porque": "Guarda edredom e roupa com visual de tecido claro no armário.", "nota": 4.9, "avaliacoes": 899, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 39,99", "link": "https://s.shopee.com.br/AUw0gumJ4A"}], "detalhes": ["Tecido de algodão e linho com estrutura interna de aço", "Modelo 66 L (50×40×33 cm) e modelo 100 L (60×42×40 cm)", "Alças laterais, visor e dobra quando não está em uso"], "img": "https://down-br.img.susercontent.com/file/br-11134207-820ly-musmmvqqq29u0d"}, {"id": "base-monitor-mdf", "nome": "Base para monitor em MDF com nichos", "categoria": "Escritório", "porque": "Monitor mais alto e espaço embaixo para guardar o que fica solto na mesa.", "nota": 4.8, "avaliacoes": 581, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 39,90", "link": "https://s.shopee.com.br/AKcaUbmwP9"}], "detalhes": ["MDF de 15 mm com fita de borda em PVC", "Modelo de 45×20×15 cm (comprimento × profundidade × altura)", "Cor indicada no anúncio: branco fosco"], "img": "https://down-br.img.susercontent.com/file/sg-11134201-825ad-mq22axy15p8s20"}, {"id": "bolsa-viagem-dobravel", "nome": "Bolsa de viagem dobrável de grande capacidade", "categoria": "Viagem e rotina", "porque": "Dobra do tamanho de um livro e vira bolsa extra para a volta da viagem.", "nota": 4.9, "avaliacoes": 3400, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 25,99", "link": "https://s.shopee.com.br/gS526LL4I"}], "detalhes": ["Dobrada mede 28×18×4 cm; aberta, 42×28×22 cm, e expande para 42×38×22 cm", "Tecido oxford leve, descrito como à prova d'água e resistente a rasgos", "Encaixa na alça da mala e tem compartimento separado para roupa úmida"], "img": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lywiw4v0nqxx34"}, {"id": "bolsa-termica-2", "nome": "Bolsa térmica com 2 compartimentos", "categoria": "Viagem e rotina", "porque": "Marmita embaixo e lanche em cima, separados e na temperatura certa.", "nota": 4.9, "avaliacoes": 10000, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 27,97", "link": "https://s.shopee.com.br/qlVEPKhjL"}], "detalhes": ["Pesa 450 g, segundo o anúncio", "Dupla camada de isolamento térmico, com 2 compartimentos", "Alças de mão e alça de ombro removível; a loja avisa que não é impermeável"], "img": "https://down-br.img.susercontent.com/file/sg-11134201-825zr-mlm3ku5dm5u786"}, {"id": "cesto-bambu-72l", "nome": "Cesto de roupa suja de bambu 72 L dobrável", "categoria": "Casa e organização", "porque": "Bambu e tecido claro: a roupa suja some de vista e o banheiro fica bonito.", "nota": 4.9, "avaliacoes": 41500, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 57,99", "link": "https://s.shopee.com.br/1gKcDwHX2W"}], "detalhes": ["Mede 40×30×59 cm, cerca de 72 litros", "Bambu com tampa e saco interno de algodão branco", "Dobra quando não está em uso; não tem rodinhas"], "img": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lsf2ra3r2fwt16"}, {"id": "suporte-celular-metal", "nome": "Suporte de metal para celular e tablet", "categoria": "Escritório", "porque": "Celular em pé na altura certa para chamadas, receitas e vídeos.", "nota": 4.9, "avaliacoes": 10500, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 21,90", "link": "https://s.shopee.com.br/1qe2QFGthZ"}], "detalhes": ["Liga de alumínio, dobrável e portátil", "Base giratória 360° com ajuste de altura e inclinação", "Base antiderrapante; serve para celulares e tablets"], "img": "https://down-br.img.susercontent.com/file/br-11134207-81ztc-mitmoii6c26bd2"}, {"id": "almofada-assento-lombar", "nome": "Kit almofada de assento e apoio lombar", "categoria": "Escritório", "porque": "Assento macio e costas apoiadas para quem passa o dia na cadeira.", "nota": 4.8, "avaliacoes": 1100, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 79,99", "link": "https://s.shopee.com.br/1LhlpKIniU"}], "detalhes": ["Espuma viscoelástica com capa de tecido respirável", "Almofada de assento de 40×34×8 cm, com vão central para aliviar a coluna", "O kit traz assento e apoio lombar para a cadeira"], "img": "https://down-br.img.susercontent.com/file/sg-11134201-823p5-mp9pkpy3ayh82d"}, {"id": "caixa-acrilico-gavetas", "nome": "Caixa organizadora de acrílico com gavetas", "categoria": "Escritório", "porque": "Gavetinhas transparentes: vê tudo sem abrir e a mesa fica livre.", "nota": 4.9, "avaliacoes": 729, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 79,38", "link": "https://s.shopee.com.br/2qWZc8cl3y"}], "detalhes": ["Kit com 2 ou 4 caixas empilháveis, sem parafusos", "Cada unidade mede 19,5×16,5 cm, com gaveta de 11 cm de altura interna", "Acrílico transparente; serve para mesa, penteadeira e banheiro"], "img": "https://down-br.img.susercontent.com/file/sg-11134201-824gl-mpjxqnz36pzf63"}, {"id": "kit-travesseiro-viagem", "nome": "Kit viagem: travesseiro de pescoço, máscara e protetor de ouvido", "categoria": "Viagem e rotina", "porque": "Tudo para dormir no avião ou no ônibus em um kit só.", "nota": 5.0, "avaliacoes": 1100, "ofertas": [{"loja": "Shopee", "preco": "a partir de R$ 52,99", "link": "https://s.shopee.com.br/2gD9PpdOOx"}], "detalhes": ["Travesseiro em U de espuma viscoelástica, com capa de poliéster e algodão", "Acompanha máscara para os olhos e protetor auricular", "Pesa cerca de 0,5 kg; o anúncio indica garantia de 1 ano"], "img": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lt6s3jxwyvhc2d"}]}</script>
@@ -355,12 +436,13 @@ function irParaLista(){const t=$('achados').getBoundingClientRect().top;if(t>inn
 function salvarFavs(){try{localStorage.setItem('homega-favs',JSON.stringify([...favs]))}catch(e){}$('favQtd').textContent=favs.size||''}
 function alternarFav(id,el){
   favs.has(id)?favs.delete(id):favs.add(id);salvarFavs();
-  document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle('on',favs.has(id));b.setAttribute('aria-pressed',favs.has(id))});
+  document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle('on',favs.has(id));b.setAttribute('aria-pressed',favs.has(id));if(b.dataset.dica)b.dataset.dica=favs.has(id)?'Tirar dos favoritos':'Favoritar';b.classList.remove('troca');void b.offsetWidth;b.classList.add('troca')});
   if(el){el.classList.remove('pulsa');void el.offsetWidth;el.classList.add('pulsa')}
+  const qt=$('favQtd');qt.classList.remove('conta');void qt.offsetWidth;qt.classList.add('conta');
   aviso(favs.has(id)?'Salvo nos favoritos':'Removido dos favoritos');
   if(soFav)render();
 }
-const coracao=p=>`<button class="coracao${favs.has(p.id)?' on':''}" type="button" data-fav="${esc(p.id)}" aria-pressed="${favs.has(p.id)}" aria-label="Favoritar ${esc(p.nome)}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>`;
+const coracao=p=>`<button class="coracao${favs.has(p.id)?' on':''}" type="button" data-fav="${esc(p.id)}" aria-pressed="${favs.has(p.id)}" aria-label="Favoritar ${esc(p.nome)}" data-dica="${favs.has(p.id)?'Tirar dos favoritos':'Favoritar'}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>`;
 const foto=(p,cls)=>p.img?`<span class="pincel"></span><span class="moldura"><img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src+'?r=1'}else this.closest('.moldura').classList.add('sem')"></span><span class="fonte">foto do anúncio</span>`:`<div class="ph">${ICONES[cls]||''}<small>foto do anúncio</small></div>`;
 const notaTxt=p=>`<span class="nota"><span class="estrela">★</span> <b>${String(p.nota).replace('.',',')}</b> (${p.avaliacoes.toLocaleString('pt-BR')} avaliações na ${esc(p.ofertas[0].loja)})</span>`;
 const botao=o=>!linkOk(o.link)?`<span class="btn embreve" aria-disabled="true">Link em breve<small>${esc(o.preco)}</small></span>`:`<a class="btn ${btnCls(o.loja)}" href="${esc(o.link)}" target="_blank" rel="sponsored nofollow noopener">Ver na ${esc(o.loja)}<small>${esc(o.preco)}</small></a>`;
@@ -410,17 +492,18 @@ function abrir(id,semHistorico){
   const p=porId(id);if(!p)return;const n=numero(p);
   const cls=clsCat(p.categoria);
   jan.className=cls;
-  jan.innerHTML=`<button class="fechar" type="button" aria-label="Fechar">×</button><div class="det ${cls}">
+  jan.innerHTML=`<div class="alca" aria-hidden="true"></div><button class="fechar" type="button" aria-label="Fechar">×</button><div class="det ${cls}">
   <div class="foto">${foto(p,cls)}</div>
   <div class="info"><span class="cat">#${n} · ${esc(p.categoria)}</span><h3 id="detNome">${esc(p.nome)}</h3>
   <p class="porque">${esc(p.porque)}</p>${p.detalhes?`<ul class="dets">${p.detalhes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${notaTxt(p)}${botao(p.ofertas[0])}${outras(p)}
   <div class="linha"><button class="b2 fav-det${favs.has(p.id)?' on':''}" type="button" data-fav="${esc(p.id)}" aria-pressed="${favs.has(p.id)}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Favoritar</button>
-  <button class="b2" type="button" id="compartilhar">Compartilhar</button></div>
+  <button class="b2" type="button" id="compartilhar" data-dica="Copiar ou enviar o link deste achado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartilhar</button></div>
   <span class="dica">Você compra direto na loja. A HÔmega só indica.</span></div></div>`;
   jan.querySelector('.fechar').onclick=()=>jan.close();
   const cf=jan.querySelector('.fav-det');cf.onclick=()=>alternarFav(p.id,cf);
   $('compartilhar').onclick=()=>compartilhar(p);
   if(!jan.open)jan.showModal();
+  jan.scrollTop=0;
   if(!semHistorico){hashAntes=location.hash;history.replaceState(null,'','#p/'+p.id)}
 }
 let hashAntes='';
@@ -443,6 +526,43 @@ let tAviso;function aviso(t){const el=$('toast');el.textContent=t;el.classList.a
 addEventListener('scroll',()=>$('sobe').classList.toggle('on',scrollY>600),{passive:true});
 $('sobe').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
-salvarFavs();lerEndereco();
+/* Fotos: tira o esqueleto quando a foto do anúncio termina de carregar */
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG'){const m=e.target.closest('.moldura');if(m)m.classList.add('ok')}},true);
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.dataset.r){const m=e.target.closest('.moldura');if(m)m.classList.add('ok')}},true);
+function marcarFotosProntas(){document.querySelectorAll('.moldura img').forEach(i=>{if(i.complete&&i.naturalWidth)i.closest('.moldura').classList.add('ok')})}
+new MutationObserver(marcarFotosProntas).observe(document.body,{childList:true,subtree:true});
+
+/* Fade nas bordas da barra de categorias, só onde há mais para rolar */
+function bordasTabs(){const t=tabs;t.classList.toggle('mais-esq',t.scrollLeft>4);t.classList.toggle('mais-dir',t.scrollLeft+t.clientWidth<t.scrollWidth-4)}
+tabs.addEventListener('scroll',bordasTabs,{passive:true});addEventListener('resize',bordasTabs);
+
+/* Folha de detalhes no celular: arrastar a alça para baixo fecha */
+(()=>{let y0=null,dy=0;
+  jan.addEventListener('pointerdown',e=>{if(!e.target.closest('.alca'))return;y0=e.clientY;dy=0;jan.classList.add('arrastando');e.target.setPointerCapture(e.pointerId)});
+  jan.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);jan.style.transform=`translateY(${dy}px)`});
+  const solta=()=>{if(y0===null)return;y0=null;jan.classList.remove('arrastando');jan.classList.add('solta');
+    if(dy>110){jan.style.transform='translateY(100%)';setTimeout(()=>{jan.close();jan.style.transform='';jan.classList.remove('solta')},220)}
+    else{jan.style.transform='';setTimeout(()=>jan.classList.remove('solta'),260)}};
+  jan.addEventListener('pointerup',solta);jan.addEventListener('pointercancel',solta);
+})();
+
+/* Estado da tela (equivalente web dos itens 3.2, 3.9 e 3.10): busca, ordem e posição ficam guardadas nesta aba.
+   Se o navegador do Instagram ou do celular descartar a página em segundo plano, ela volta igual. Nada sai do aparelho. */
+const CHAVE='homega-tela';
+function guardarTela(){try{sessionStorage.setItem(CHAVE,JSON.stringify({q:$('busca').value,ordem,y:scrollY,h:location.hash}))}catch(e){}}
+addEventListener('pagehide',guardarTela);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')guardarTela()});
+function restaurarTela(){
+  let t=null;try{t=JSON.parse(sessionStorage.getItem(CHAVE)||'null')}catch(e){}
+  if(!t||t.h!==location.hash)return false;
+  if(t.q){$('busca').value=t.q;q=semAcento(t.q.trim())}
+  const li=ordLis.find(x=>x.dataset.v===t.ordem);
+  if(li&&t.ordem!=='rel'){ordem=t.ordem;ordLis.forEach(x=>x.setAttribute('aria-selected',x===li));$('ordemTxt').textContent=li.textContent.slice(1)}
+  return t.y||0;
+}
+const yAntes=restaurarTela();
+
+salvarFavs();lerEndereco();bordasTabs();marcarFotosProntas();
+if(yAntes)requestAnimationFrame(()=>{if(scrollY<10){document.querySelectorAll('.card.revela').forEach(c=>c.classList.add('visto'));scrollTo(0,yAntes)}})
 </script>
 </body></html>
