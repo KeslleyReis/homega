@@ -204,7 +204,7 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
   <div class="topo wrap">
     <a href="#" aria-label="HÔmega, início"><img class="logo" src="img/logo.jpg" alt="HÔmega"></a>
     <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="busca" type="search" placeholder="Buscar achados..." aria-label="Buscar achados" autocomplete="off"></label>
+      <input id="busca" type="search" placeholder="Buscar achados ou #número" aria-label="Buscar achados" autocomplete="off"></label>
     <button class="fav-topo" id="favTopo" type="button" aria-pressed="false" title="Ver meus favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Favoritos</span><b id="favQtd"></b></button>
   </div>
   <nav class="subbarra" id="tabs" aria-label="Categorias"></nav>
@@ -379,7 +379,10 @@ function card(p){
 function render(){
   [...tabs.children].forEach(b=>b.classList.toggle('on',!soFav&&b.dataset.cat===cat));
   $('favTopo').classList.toggle('on',soFav);$('favTopo').setAttribute('aria-pressed',soFav);
-  let l=D.produtos.filter(p=>(soFav?favs.has(p.id):(cat==='Todos'||p.categoria===cat))&&(!q||semAcento(p.nome+' '+p.porque+' '+p.categoria).includes(q)));
+  /* Busca por número: "2", "#2" ou "# 2" mostra o cartão #2, em qualquer categoria */
+  const nq=q.match(/^#\s*(\d+)$|^(\d+)$/),nBusca=nq?+(nq[1]||nq[2]):0;
+  let l=nBusca?D.produtos.filter(p=>numero(p)===nBusca&&(!soFav||favs.has(p.id))):
+    D.produtos.filter(p=>(soFav?favs.has(p.id):(cat==='Todos'||p.categoria===cat))&&(!q||semAcento(p.nome+' '+p.porque+' '+p.categoria).includes(q)));
   const ord={nota:(a,b)=>b.nota-a.nota,menor:(a,b)=>preco(a)-preco(b),maior:(a,b)=>preco(b)-preco(a),aval:(a,b)=>b.avaliacoes-a.avaliacoes}[ordem];
   if(ord)l=[...l].sort(ord);
   const home=!soFav&&cat==='Todos';
@@ -388,7 +391,7 @@ function render(){
   $('titulo').firstChild.textContent=soFav?'Meus favoritos':(cat==='Todos'?'Todos os achados':cat);
   $('qtd').textContent=l.length===1?'1 achado':l.length+' achados';
   $('grid').innerHTML=l.length?l.map(card).join(''):
-    `<div class="vazio">${soFav?'Você ainda não favoritou nenhum achado. Toque no coração de um item para guardar aqui.':'Nenhum achado com essa busca ainda.'}<br><button class="b2" type="button" id="limpar">Ver todos os achados</button></div>`;
+    `<div class="vazio">${soFav?'Você ainda não favoritou nenhum achado. Toque no coração de um item para guardar aqui.':(nBusca?`Não há achado com o número #${nBusca}. A lista vai do #1 ao #${D.produtos.length}.`:'Nenhum achado com essa busca ainda.')}<br><button class="b2" type="button" id="limpar">Ver todos os achados</button></div>`;
   const lp=$('limpar');if(lp)lp.onclick=()=>{q='';$('busca').value='';ir('')};
   revelar();
 }
