@@ -14,17 +14,17 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="HÔmega: confiança em cada escolha. Achados de organização para escritório, casa e viagem.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon-dialogo.ico" sizes="any">
-<link rel="icon" href="img/favicon-dialogo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-dialogo-v3.ico" sizes="any">
+<link rel="icon" href="img/favicon-dialogo-v3.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="marca.css">
-<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-dialogo-32.png">
-<link rel="apple-touch-icon" href="img/apple-touch-dialogo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-dialogo-v3-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-dialogo-v3.png">
 <style>
 /* As cores e fontes da identidade ficam em marca.css. */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:130px}
-body{margin:0;font-family:var(--fonte);color:var(--tx);background:var(--bg) url(img/fundo-dialogo.svg) center/cover fixed no-repeat;line-height:1.45}
+body{margin:0;font-family:var(--fonte);color:var(--tx);background:var(--bg) url(img/fundo-dialogo-suave.svg) center/cover fixed no-repeat;line-height:1.45}
 
 a{color:inherit}button{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
@@ -32,7 +32,7 @@ a{color:inherit}button{font:inherit;color:inherit}
 /* Topo: barra de pesquisa + subbarra de categorias */
 header{position:sticky;top:0;z-index:20;background:rgba(255,249,243,.96);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--ln)}
 .topo{display:flex;align-items:center;gap:26px;padding:6px 24px}
-.topo .logo{height:64px;width:auto;max-width:100%;display:block}
+.topo .logo{height:77px;width:auto;max-width:100%;object-fit:contain;display:block}
 .busca{flex:1;min-width:0;position:relative}
 .busca svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--mut)}
 .busca input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--ln);border-radius:9px;font:inherit;font-size:15px;background:var(--papel);transition:border-color .2s,box-shadow .2s}
@@ -55,7 +55,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,249,243,.96);backdro
 .subbarra button.on::after{transform:scaleX(1)}
 .subbarra button.on small{background:var(--c);color:#fff}
 
-.aviso{font-size:12px;color:var(--mut);text-align:center;padding:7px 12px;background:var(--areia)}
 
 /* Destaque editorial e atalhos das categorias */
 main.wrap{padding-top:18px}
@@ -161,8 +160,6 @@ footer{border-top:1px solid var(--ln);padding:22px 16px;font-size:12px;color:var
 /* Janela de detalhes */
 dialog{border:0;padding:0;border-radius:20px;max-width:720px;width:calc(100% - 24px);background:var(--papel);color:var(--tx);box-shadow:0 30px 80px rgba(30,20,10,.25)}
 dialog::backdrop{background:rgba(70,34,49,.48);backdrop-filter:blur(3px)}
-dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
-@keyframes sobe{from{opacity:0;transform:translateY(16px) scale(.98)}}
 .det{display:grid;grid-template-columns:1fr 1fr}
 .det .foto{cursor:default;aspect-ratio:auto;min-height:280px}
 .det .info{padding:24px 22px;display:flex;flex-direction:column;gap:10px}
@@ -182,7 +179,7 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
 .topo-btn.on{opacity:1;pointer-events:auto}
 
 @media(min-width:851px) and (max-width:1050px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card .b{padding:10px}.card h3{font-size:15px}}
-@media(min-width:621px) and (max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.topo{gap:12px}.topo .logo{height:53px;width:auto}.categoria-link span{font-size:14px;padding:10px}}
+@media(min-width:621px) and (max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.topo{gap:12px}.topo .logo{height:66px;width:auto}.categoria-link span{font-size:14px;padding:10px}}
 @media(max-width:620px){
   html{scroll-padding-top:168px}
   .so-pc{display:none!important}.so-cel{display:block}span.so-cel{display:inline}
@@ -195,7 +192,7 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
   .hero-foto{min-height:0;aspect-ratio:2.5/1}
   .acoes{justify-content:center}
   .topo{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:8px 14px}
-  .topo .logo{height:47px;width:auto}
+  .topo .logo{height:59px;width:auto}
   .busca{grid-column:1/-1;grid-row:2}
   .fav-topo{grid-column:2;grid-row:1}
   .categorias{gap:7px;margin:9px 0 13px}
@@ -217,7 +214,7 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
   .coracao{width:32px;height:32px}
 }
 @media(max-width:620px) and (max-height:700px){
-  .topo .logo{height:43px}
+  .topo .logo{height:52px}
   .hero-in{padding:12px 14px}
   .hero h1{font-size:27px}
   .hero p{font-size:12px;margin-bottom:10px}
@@ -231,14 +228,13 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
 
 <header>
   <div class="topo wrap">
-    <a href="#" aria-label="HÔmega, início"><img class="logo" src="img/logo-dialogo.svg" alt="HÔmega"></a>
+    <a href="#" aria-label="HÔmega, início"><img class="logo" src="img/logo-dialogo-v3.svg" alt="HÔmega"></a>
     <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="busca" type="search" placeholder="Buscar achados..." aria-label="Buscar achados" autocomplete="off"></label>
     <button class="fav-topo" id="favTopo" type="button" aria-pressed="false" title="Ver meus favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Favoritos</span><b id="favQtd"></b></button>
   </div>
   <nav class="subbarra" id="tabs" aria-label="Categorias"></nav>
 </header>
-<div class="aviso"><span class="so-pc">A HÔmega pode receber comissão pelas compras feitas nos links desta página, sem custo extra para você.</span><span class="so-cel">Contém links de afiliado, sem custo extra para você.</span></div>
 
 <main class="wrap">
   <div class="home-destaques" id="homeDestaques">
@@ -257,7 +253,7 @@ dialog[open]{animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
     </section>
     <nav class="categorias" aria-label="Explore as categorias">
       <a class="categoria-link" href="#casa"><img src="img/categoria-casa.webp" alt="" width="480" height="360"><span>Casa e organização</span></a>
-      <a class="categoria-link" href="#escritorio"><img src="img/categoria-escritorio.webp" alt="" width="480" height="360"><span>Escritório</span></a>
+      <a class="categoria-link" href="#escritorio"><img src="img/categoria-escritorio-v3.webp" alt="" width="720" height="400"><span>Escritório</span></a>
       <a class="categoria-link" href="#viagem"><img src="img/categoria-viagem.webp" alt="" width="480" height="360"><span>Viagem e rotina</span></a>
     </nav>
     <div class="selos so-pc"><span>Nota mínima 4,5 nas lojas</span><span>Links diretos para o anúncio</span><span>Compra, entrega e troca pela loja</span></div>
@@ -335,7 +331,7 @@ CATS.forEach(c=>{
 });
 $('busca').oninput=e=>{q=semAcento(e.target.value.trim());render()};
 $('favTopo').onclick=()=>{ir(soFav?'':'favoritos');irParaLista()};
-$('explorar').onclick=e=>{e.preventDefault();rolarAteAchados();animarExploracao()};
+$('explorar').onclick=e=>{e.preventDefault();rolarAteAchados(true);animarExploracao()};
 document.querySelector('.topo a').onclick=e=>{e.preventDefault();ir('');scrollTo({top:0,behavior:'smooth'})};
 document.querySelectorAll('.categoria-link').forEach(a=>a.onclick=e=>{e.preventDefault();ir(a.hash.slice(1));irParaLista()});
 
@@ -390,17 +386,19 @@ $('favLink').onclick=async()=>{
   try{await navigator.clipboard.writeText(url);aviso('Link da sua lista copiado')}catch(e){prompt('Copie o link da sua lista:',url)}
 };
 let quadroRolagem=0;
-function rolarAteAchados(){
+function rolarAteAchados(interacaoDireta=false){
   cancelAnimationFrame(quadroRolagem);
   const inicio=scrollY;
   const alvo=$('achados').getBoundingClientRect().top+inicio;
   const topo=document.querySelector('header').getBoundingClientRect().height;
   const destino=Math.max(0,alvo-topo-12);
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const reduzir=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduzir&&!interacaoDireta){
     window.scrollTo({top:destino,behavior:'instant'});
     return;
   }
-  const duracao=680, tempoInicial=performance.now();
+  // The Explore button is an explicit request to navigate; use a short, visible motion.
+  const duracao=reduzir?520:760, tempoInicial=performance.now();
   function passo(agora){
     const t=Math.min((agora-tempoInicial)/duracao,1);
     const curva=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -498,7 +496,17 @@ function abrir(id,semHistorico){
   jan.querySelector('.fechar').onclick=()=>jan.close();
   const cf=jan.querySelector('.fav-det');cf.onclick=()=>alternarFav(p.id,cf);
   $('compartilhar').onclick=()=>compartilhar(p);
-  if(!jan.open)jan.showModal();
+  if(!jan.open){
+    jan.showModal();
+    // Animate the dialog itself after it enters the top layer. A click always opens it visibly.
+    if(jan.animate){
+      const reduzir=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      jan.animate(
+        [{opacity:0,transform:'translateY(25px) scale(.97)'},{opacity:1,transform:'translateY(0) scale(1)'}],
+        {duration:reduzir?260:430,easing:'cubic-bezier(.18,.75,.22,1)',fill:'backwards'}
+      );
+    }
+  }
   if(!semHistorico){hashAntes=location.hash;history.replaceState(null,'','#p/'+p.id)}
 }
 let hashAntes='';
