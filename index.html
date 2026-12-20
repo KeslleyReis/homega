@@ -204,8 +204,8 @@ dialog::backdrop{background:rgba(70,34,49,.48);backdrop-filter:blur(3px)}
   .categoria-link span::after{display:none}
 
   .fav-topo span{display:none}
-  .subbarra{justify-content:flex-start;padding:0 8px}
-  .subbarra button{padding:8px 10px 10px;font-size:13px}
+  .subbarra{justify-content:flex-start;padding:0 var(--espaco-final,8px) 0 var(--espaco-inicial,8px)}
+  .subbarra button{flex:none;padding:8px 10px 10px;font-size:13px}
   .ordem-rot{display:none}
   .barra{align-items:center;position:relative}.ordem{position:static}.ordem-lista{max-width:100%}
   .grid{grid-template-columns:1fr 1fr;gap:10px}
@@ -447,15 +447,17 @@ const semAcento=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 
 /* Subbarra de categorias */
 const tabs=$('tabs');
+const menuCategoriasMobile=matchMedia('(max-width:620px)');
 const indicadorCategoria=document.createElement('span');
 indicadorCategoria.className='indicador-categoria';
 indicadorCategoria.setAttribute('aria-hidden','true');
 let categoriaSobMouse=null;
+let quadroMenuCategorias;
 CATS.forEach(c=>{
   const b=document.createElement('button');b.type='button';b.dataset.cat=c.nome;b.style.setProperty('--c',c.cor);
   const n=c.nome==='Todos'?D.produtos.length:D.produtos.filter(p=>p.categoria===c.nome).length;
   b.innerHTML=`<i></i>${esc(c.nome)}<small>${n}</small>`;
-  b.onclick=()=>selecionarCategoria(c.slug,b);
+  b.onclick=()=>selecionarCategoria(c.slug);
   b.addEventListener('pointerenter',evento=>{
     if(evento.pointerType!=='mouse')return;
     categoriaSobMouse=b;
@@ -469,6 +471,7 @@ tabs.addEventListener('pointerleave',()=>{
   categoriaSobMouse=null;
   posicionarIndicador(true);
 });
+['touchstart','wheel'].forEach(evento=>tabs.addEventListener(evento,()=>cancelAnimationFrame(quadroMenuCategorias),{passive:true}));
 function posicionarIndicador(animar=false){
   const ativo=categoriaSobMouse||tabs.querySelector('button.on');
   const estavaVisivel=indicadorCategoria.classList.contains('visivel');
@@ -497,8 +500,53 @@ function posicionarIndicador(animar=false){
   }
 }
 if('ResizeObserver' in window){
-  const observarCategorias=new ResizeObserver(()=>posicionarIndicador());
+  const observarCategorias=new ResizeObserver(()=>{
+    ajustarEspacoCategorias();
+    posicionarIndicador();
+  });
+  observarCategorias.observe(tabs);
   tabs.querySelectorAll('button').forEach(botao=>observarCategorias.observe(botao));
+}
+function ajustarEspacoCategorias(){
+  if(!menuCategoriasMobile.matches){
+    tabs.style.removeProperty('--espaco-inicial');
+    tabs.style.removeProperty('--espaco-final');
+    return;
+  }
+  const primeiro=tabs.querySelector('button:first-child');
+  const ultimo=tabs.querySelector('button:last-of-type');
+  const largura=tabs.clientWidth;
+  const ocupaMaisQueBarra=ultimo.offsetLeft+ultimo.offsetWidth-primeiro.offsetLeft+16>largura;
+  const inicio=ocupaMaisQueBarra?Math.max(8,(largura-primeiro.offsetWidth)/2):8;
+  const fim=ocupaMaisQueBarra?Math.max(8,(largura-ultimo.offsetWidth)/2):8;
+  const inicioAnterior=parseFloat(getComputedStyle(tabs).paddingLeft);
+  if(inicio===inicioAnterior&&tabs.style.getPropertyValue('--espaco-final')===`${fim}px`)return;
+
+  const esquerda=tabs.scrollLeft;
+  tabs.style.setProperty('--espaco-inicial',`${inicio}px`);
+  tabs.style.setProperty('--espaco-final',`${fim}px`);
+  // O espaço para centrar as pontas não desloca as opções que já estavam visíveis.
+  tabs.scrollLeft=esquerda+inicio-inicioAnterior;
+}
+function centralizarCategoria(botao){
+  cancelAnimationFrame(quadroMenuCategorias);
+  const origem=tabs.scrollLeft;
+  const esquerda=botao.offsetLeft+(botao.offsetWidth-tabs.clientWidth)/2;
+  const destino=Math.max(0,Math.min(esquerda,tabs.scrollWidth-tabs.clientWidth));
+  if(Math.abs(destino-origem)<1)return;
+  if(reduzirMovimento.matches){
+    tabs.scrollLeft=destino;
+    return;
+  }
+
+  const inicio=performance.now();
+  function deslizar(agora){
+    const progresso=Math.min((agora-inicio)/340,1);
+    const curva=1-Math.pow(1-progresso,3);
+    tabs.scrollLeft=origem+(destino-origem)*curva;
+    if(progresso<1)quadroMenuCategorias=requestAnimationFrame(deslizar);
+  }
+  quadroMenuCategorias=requestAnimationFrame(deslizar);
 }
 const campoBusca=$('busca'),sugestoes=$('sugestoes');
 function fecharSugestoes(){sugestoes.hidden=true;campoBusca.setAttribute('aria-expanded','false')}
@@ -556,15 +604,14 @@ agendarCabecalho();
 $('favTopo').onclick=()=>{limparBusca();filtro='todos';ir(soFav?'':'favoritos',true);rolarAteAchados(false,340)};
 $('explorar').onclick=e=>{e.preventDefault();rolarAteAchados(true);animarExploracao()};
 document.querySelector('.topo a').onclick=e=>{e.preventDefault();inicio()};
-function selecionarCategoria(slug,botao){
+function selecionarCategoria(slug){
   limparBusca();
   filtro='todos';
+  const menuNoCelular=menuCategoriasMobile.matches;
+  if(menuNoCelular)ajustarEspacoCategorias();
   ir(slug,true);
-  if(botao){
-    const esquerda=botao.offsetLeft+(botao.offsetWidth-tabs.clientWidth)/2;
-    const reduzir=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    tabs.scrollTo({left:esquerda,behavior:reduzir?'instant':'smooth'});
-  }
+  const botao=tabs.querySelector('button.on');
+  if(botao&&menuNoCelular)centralizarCategoria(botao);
   rolarAteAchados(false,340);
 }
 document.querySelectorAll('.categoria-link').forEach(link=>{
