@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="textura" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".02 .07" numOctaves="2" seed="7" result="ruido"/>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g fill="none" stroke-linecap="round" filter="url(#textura)">
+    <path d="M-100 315 C120 140 245 130 425 245 S735 345 910 175 S1280 70 1540 150" stroke="#7B3555" stroke-width="78" opacity=".105"/>
+    <path d="M-100 343 C120 166 245 151 425 270 S735 370 910 200 S1280 105 1540 175" stroke="#7B3555" stroke-width="10" stroke-dasharray="135 35 70 22" opacity=".11"/>
+    <path d="M-125 800 C140 600 300 740 420 915" stroke="#E7835D" stroke-width="98" opacity=".17"/>
+    <path d="M-125 825 C140 625 300 765 420 940" stroke="#E7835D" stroke-width="10" stroke-dasharray="100 22" opacity=".17"/>
+    <path d="M1010 950 C1164 728 1290 680 1530 720" stroke="#7B3555" stroke-width="88" opacity=".13"/>
+    <path d="M1035 950 C1190 752 1310 700 1540 740" stroke="#E7835D" stroke-width="13" stroke-dasharray="130 32" opacity=".13"/>
+  </g>
+  <g fill="#E7835D" opacity=".11"><rect x="22" y="450" width="28" height="28" rx="3" transform="rotate(45 36 464)"/><rect x="1380" y="345" width="30" height="30" rx="3" transform="rotate(45 1395 360)"/></g>
+  <g fill="#7B3555" opacity=".10"><rect x="1380" y="590" width="16" height="16" rx="2" transform="rotate(45 1388 598)"/></g>
+</svg>
