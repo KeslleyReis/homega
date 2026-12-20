@@ -224,13 +224,82 @@ dialog::backdrop{background:rgba(70,34,49,.48);backdrop-filter:blur(3px)}
 }
 :focus-visible{outline:3px solid var(--ameixa);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.card.revela{opacity:1;transform:none}}
+/* Descoberta, filtros e navegação */
+header{transition:box-shadow .25s}
+header.compacto{box-shadow:0 3px 16px rgba(70,34,49,.07)}
+.topo .logo{transition:height .25s}
+header.compacto .topo .logo{height:56px}
+.busca{display:block}
+.sugestoes{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--papel);border:1px solid var(--ln);border-radius:12px;box-shadow:var(--sombra);padding:6px;z-index:30}
+.sugestoes[hidden]{display:none}
+.sugestoes button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;padding:10px;border-radius:8px;cursor:pointer;font-size:14px}
+.sugestoes button:hover,.sugestoes button:focus-visible{background:var(--areia)}
+.sugestoes b{color:var(--ameixa);font-size:12px;flex-shrink:0}
+.categorias{gap:14px}
+.categoria-link{position:relative;min-height:108px;isolation:isolate;background:var(--areia)}
+.categoria-link img{width:100%;height:108px;object-fit:cover;transition:transform .4s}
+.categoria-link span{position:absolute;right:10px;top:50%;transform:translateY(-50%);max-width:51%;padding:11px 12px;background:rgba(255,244,232,.96);border-radius:10px;box-shadow:0 2px 8px rgba(70,34,49,.07)}
+.categoria-link:hover img{transform:scale(1.045)}
+.descoberta{margin:12px 0 23px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:rgba(255,244,232,.87);border:1px solid var(--ln);border-radius:14px}
+.descoberta h2{font-size:19px;color:var(--ameixa);margin:0 0 3px;letter-spacing:-.3px}
+.descoberta p{font-size:13px;color:var(--mut);margin:0}
+.descoberta-opcoes{display:flex;gap:7px;flex-wrap:wrap}
+.descoberta-opcoes button,.filtro{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ln);background:var(--papel);border-radius:999px;padding:8px 12px;color:var(--ameixa);font-weight:600;font-size:13px;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+.descoberta-opcoes button:hover,.filtro:hover{background:var(--areia);transform:translateY(-1px);border-color:var(--ameixa)}
+.descoberta-opcoes button:last-child{background:var(--ameixa);color:var(--creme);border-color:var(--ameixa)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 15px}
+.filtro[aria-pressed=true]{background:var(--ameixa);border-color:var(--ameixa);color:var(--creme)}
+.filtro svg,.descoberta-opcoes svg{width:15px;height:15px;flex-shrink:0}
+.contexto{color:var(--mut);font-size:13px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.contexto[hidden]{display:none}
+.contexto button{border:0;background:none;color:var(--ameixa);padding:0;text-decoration:underline;cursor:pointer}
+.preco-card{display:flex;flex-direction:column;color:var(--ameixa);font-weight:750;font-size:21px;line-height:1.1;margin:3px 0}
+.preco-card small{font-size:11px;font-weight:500;color:var(--mut);margin-bottom:3px}
+.detalhes-card{border:0;background:transparent;color:var(--ameixa);font-weight:650;font-size:13px;padding:8px 4px 1px;cursor:pointer;text-align:center}
+.detalhes-card:hover{text-decoration:underline}
+.card .btn{font-size:14px}
+.card .btn small{display:none}
+.foto .moldura{background:var(--papel)}
+.foto .moldura.carregando::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(231,131,93,.1) 50%,transparent 80%);animation:brilho 1.3s infinite;pointer-events:none}
+@keyframes brilho{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.nav-mobile{display:none}
+@media(max-width:620px){
+  header.compacto .topo .logo{height:48px}
+  .categorias{gap:7px}
+  .categoria-link{min-height:0;position:relative;display:flex;flex-direction:column}
+  .categoria-link img{width:100%;height:62px}
+  .categoria-link span{position:static;transform:none;max-width:none;background:transparent;box-shadow:none;padding:8px 7px;font-size:12px;flex:1}
+  .descoberta{padding:13px;gap:10px;margin:11px 0 18px}
+  .descoberta>div:first-child{width:100%}
+  .descoberta h2{font-size:17px}
+  .descoberta p{font-size:12px}
+  .descoberta-opcoes{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}
+  .descoberta-opcoes button{font-size:12px;padding:8px 5px}
+  .filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:12px;padding:2px 0 5px}
+  .filtro{flex-shrink:0;font-size:12px;padding:8px 10px}
+  .card .porque{display:block;font-size:12px;line-height:1.35}
+  .preco-card{font-size:19px}
+  .nav-mobile{position:fixed;bottom:0;left:0;right:0;z-index:22;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:7px 7px max(7px,env(safe-area-inset-bottom));background:rgba(255,249,243,.97);border-top:1px solid var(--ln);box-shadow:0 -4px 18px rgba(70,34,49,.07);backdrop-filter:blur(10px)}
+  .nav-mobile button{position:relative;display:flex;align-items:center;flex-direction:column;gap:3px;border:0;background:transparent;color:var(--mut);font-size:11px;font-weight:600;padding:5px 0;cursor:pointer;border-radius:8px;min-height:46px}
+  .nav-mobile button.on{color:var(--ameixa);background:var(--casa-bg)}
+  .nav-mobile svg{width:21px;height:21px}
+  .nav-mobile b{position:absolute;top:2px;left:calc(50% + 8px);min-width:15px;font-size:10px;border-radius:999px;color:var(--creme);background:var(--ameixa);padding:0 4px}
+  .nav-mobile b:empty{display:none}
+  footer{padding-bottom:82px}
+  .topo-btn{bottom:78px}
+  .toast{bottom:80px}
+  #janela{position:fixed;inset:auto 0 0;width:100%;max-width:100%;max-height:90dvh;margin:0;border-radius:22px 22px 0 0;overflow:auto}
+  #janela .det .btn{position:sticky;bottom:0;box-shadow:0 0 0 5px var(--papel)}
+}
+@media(max-width:620px) and (max-height:700px){.categoria-link img{height:48px}.categoria-link span{padding:6px 5px}.topo .logo{height:52px}}
+@media(prefers-reduced-motion:reduce){.foto .moldura.carregando::after{animation:none}}
 </style></head><body>
 
 <header>
   <div class="topo wrap">
     <a href="#" aria-label="HÔmega, início"><img class="logo" src="img/logo-dialogo-v3.svg" alt="HÔmega"></a>
-    <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="busca" type="search" placeholder="Buscar achados..." aria-label="Buscar achados" autocomplete="off"></label>
+    <div class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="busca" type="search" placeholder="Buscar achados..." aria-label="Buscar achados" autocomplete="off" aria-controls="sugestoes" aria-expanded="false"><div class="sugestoes" id="sugestoes" hidden></div></div>
     <button class="fav-topo" id="favTopo" type="button" aria-pressed="false" title="Ver meus favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Favoritos</span><b id="favQtd"></b></button>
   </div>
   <nav class="subbarra" id="tabs" aria-label="Categorias"></nav>
@@ -257,8 +326,18 @@ dialog::backdrop{background:rgba(70,34,49,.48);backdrop-filter:blur(3px)}
       <a class="categoria-link" href="#viagem"><img src="img/categoria-viagem.webp" alt="" width="480" height="360"><span>Viagem e rotina</span></a>
     </nav>
     <div class="selos so-pc"><span>Nota mínima 4,5 nas lojas</span><span>Links diretos para o anúncio</span><span>Compra, entrega e troca pela loja</span></div>
+    <section class="descoberta" aria-labelledby="descobertaTitulo">
+      <div><h2 id="descobertaTitulo">O que você quer organizar hoje?</h2><p>Escolha seu objetivo e descubra achados para a sua rotina.</p></div>
+      <div class="descoberta-opcoes">
+        <button type="button" data-descoberta="casa">Minha casa</button>
+        <button type="button" data-descoberta="escritorio">Meu espaço de trabalho</button>
+        <button type="button" data-descoberta="viagem">Minha próxima viagem</button>
+        <button type="button" data-descoberta="surpresa">Me surpreenda ✦</button>
+      </div>
+    </section>
   </div>
 
+  <div class="contexto" id="contexto" hidden><button type="button" id="contextoInicio">Início</button><span aria-hidden="true">›</span><span id="contextoNome"></span></div>
   <div class="barra" id="achados">
     <h2 id="titulo">Todos os achados<small id="qtd"></small></h2>
     <div class="ordem" id="ordem">
@@ -272,6 +351,12 @@ dialog::backdrop{background:rgba(70,34,49,.48);backdrop-filter:blur(3px)}
       </ul>
     </div>
   </div>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtros rápidos">
+    <button class="filtro" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+    <button class="filtro" type="button" data-filtro="ate50" aria-pressed="false">Até R$ 50</button>
+    <button class="filtro" type="button" data-filtro="nota" aria-pressed="false">Melhor avaliados</button>
+    <button class="filtro" type="button" data-filtro="popular" aria-pressed="false">Mais populares</button>
+  </div>
   <div class="fav-info" id="favInfo" hidden>Seus favoritos ficam salvos neste aparelho. Para abrir em outro celular ou computador, <button type="button" id="favLink">copie o link da sua lista</button>.</div>
   <div class="grid" id="grid"></div>
 
@@ -284,6 +369,12 @@ dialog::backdrop{background:rgba(70,34,49,.48);backdrop-filter:blur(3px)}
 
 <footer>HÔmega · Confiança em cada escolha<br>Somos um site de recomendações. Não vendemos produtos: compra, entrega e troca são feitas pela loja escolhida. Contém links de afiliado. · <a href="privacidade.html">Política de privacidade</a><br>Imagens do banner e das categorias são ilustrativas, geradas por IA.</footer>
 
+<nav class="nav-mobile" aria-label="Navegação principal">
+  <button type="button" data-nav="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11 12 3l9 8v9h-6v-6H9v6H3z"/></svg>Início</button>
+  <button type="button" data-nav="categorias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Categorias</button>
+  <button type="button" data-nav="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Buscar</button>
+  <button type="button" data-nav="salvos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Salvos<b id="navQtd"></b></button>
+</nav>
 <dialog id="janela" aria-labelledby="detNome"></dialog>
 <div class="toast" id="toast" role="status"></div>
 <button class="topo-btn" id="sobe" type="button" aria-label="Voltar ao topo">↑</button>
@@ -308,7 +399,7 @@ const ICONES={
   'cat-via':'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="28" height="26" rx="4"/><path d="M19 14V9h10v5M18 22v10M30 22v10"/></svg>'
 };
 const clsCat=c=>(CATS.find(x=>x.nome===c)||{}).cls||'';
-let cat='Todos',q='',ordem='rel',soFav=false;
+let cat='Todos',q='',ordem='rel',soFav=false,filtro='todos';
 let favs=new Set();
 try{favs=new Set(JSON.parse(localStorage.getItem('homega-favs')||'[]'))}catch(e){}
 
@@ -326,14 +417,46 @@ CATS.forEach(c=>{
   const b=document.createElement('button');b.type='button';b.dataset.cat=c.nome;b.style.setProperty('--c',c.cor);
   const n=c.nome==='Todos'?D.produtos.length:D.produtos.filter(p=>p.categoria===c.nome).length;
   b.innerHTML=`<i></i>${esc(c.nome)}<small>${n}</small>`;
-  b.onclick=()=>{ir(c.slug);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});irParaLista()};
+  b.onclick=()=>{limparBusca();filtro='todos';ir(c.slug);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});irParaLista()};
   tabs.appendChild(b);
 });
-$('busca').oninput=e=>{q=semAcento(e.target.value.trim());render()};
-$('favTopo').onclick=()=>{ir(soFav?'':'favoritos');irParaLista()};
+const campoBusca=$('busca'),sugestoes=$('sugestoes');
+function fecharSugestoes(){sugestoes.hidden=true;campoBusca.setAttribute('aria-expanded','false')}
+function atualizarSugestoes(){
+  const termo=semAcento(campoBusca.value.trim());
+  if(!termo){fecharSugestoes();return}
+  const numeroBusca=termo.match(/^#?\s*(\d+)$/);
+  const encontrados=D.produtos.filter(p=>numeroBusca?numero(p)===+numeroBusca[1]:semAcento(p.nome+' '+p.categoria).includes(termo)).slice(0,5);
+  sugestoes.innerHTML=encontrados.map(p=>`<button type="button" data-sugestao="${esc(p.id)}"><b>#${numero(p)}</b><span>${esc(p.nome)}</span></button>`).join('');
+  sugestoes.hidden=!encontrados.length;campoBusca.setAttribute('aria-expanded',String(!sugestoes.hidden));
+}
+campoBusca.oninput=e=>{q=semAcento(e.target.value.trim());render();atualizarSugestoes()};
+campoBusca.addEventListener('focus',atualizarSugestoes);
+campoBusca.addEventListener('keydown',e=>{if(e.key==='Escape')fecharSugestoes();if(e.key==='Enter'){fecharSugestoes();rolarAteAchados(true)}if(e.key==='ArrowDown'&&!sugestoes.hidden){e.preventDefault();sugestoes.querySelector('button')?.focus()}});
+sugestoes.addEventListener('click',e=>{const b=e.target.closest('[data-sugestao]');if(b){fecharSugestoes();abrir(b.dataset.sugestao)}});
+document.addEventListener('click',e=>{if(!e.target.closest('.busca'))fecharSugestoes()});
+function limparBusca(){q='';campoBusca.value='';fecharSugestoes()}
+function inicio(){limparBusca();filtro='todos';ir('');scrollTo({top:0,behavior:'smooth'})}
+$('contextoInicio').onclick=inicio;
+document.querySelectorAll('[data-filtro]').forEach(b=>b.onclick=()=>{filtro=b.dataset.filtro; if(filtro==='popular')ordem='aval';else if(filtro==='nota')ordem='nota';else ordem='rel'; sincronizarOrdem();render()});
+document.querySelectorAll('[data-descoberta]').forEach(b=>b.onclick=()=>{
+  limparBusca();filtro='todos';
+  if(b.dataset.descoberta==='surpresa')abrir(D.produtos[Math.floor(Math.random()*D.produtos.length)].id);
+  else{ir(b.dataset.descoberta);rolarAteAchados(true)}
+});
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{
+  const alvo=b.dataset.nav;
+  if(alvo==='inicio')inicio();
+  else if(alvo==='categorias'){inicio();requestAnimationFrame(()=>{document.querySelector('.categorias').scrollIntoView({behavior:'smooth',block:'center'});document.querySelectorAll('[data-nav]').forEach(el=>{el.classList.toggle('on',el===b);el.setAttribute('aria-current',el===b?'page':'false')})})}
+  else if(alvo==='buscar'){campoBusca.focus();atualizarSugestoes();document.querySelectorAll('[data-nav]').forEach(el=>{el.classList.toggle('on',el===b);el.setAttribute('aria-current',el===b?'page':'false')})}
+  else{limparBusca();filtro='todos';ir('favoritos');irParaLista()}
+});
+addEventListener('scroll',()=>document.querySelector('header').classList.toggle('compacto',scrollY>160),{passive:true});
+
+$('favTopo').onclick=()=>{limparBusca();filtro='todos';ir(soFav?'':'favoritos');irParaLista()};
 $('explorar').onclick=e=>{e.preventDefault();rolarAteAchados(true);animarExploracao()};
-document.querySelector('.topo a').onclick=e=>{e.preventDefault();ir('');scrollTo({top:0,behavior:'smooth'})};
-document.querySelectorAll('.categoria-link').forEach(a=>a.onclick=e=>{e.preventDefault();ir(a.hash.slice(1));irParaLista()});
+document.querySelector('.topo a').onclick=e=>{e.preventDefault();inicio()};
+document.querySelectorAll('.categoria-link').forEach(a=>a.onclick=e=>{e.preventDefault();limparBusca();filtro='todos';ir(a.hash.slice(1));irParaLista()});
 
 /* Endereços de cada tela: #escritorio, #casa, #viagem, #favoritos (o botão Voltar funciona) */
 function ir(h){history.pushState(null,'',h?'#'+h:location.pathname+location.search);lerEndereco()}
@@ -366,8 +489,9 @@ function abrirOrdem(abre){
   if(abre){ordFoco=ordLis.findIndex(li=>li.dataset.v===ordem);focarOrdem();$('ordemLista').focus({preventScroll:true})}
 }
 function focarOrdem(){ordLis.forEach((li,i)=>li.classList.toggle('foco',i===ordFoco))}
+function sincronizarOrdem(){ordLis.forEach(li=>li.setAttribute('aria-selected',String(li.dataset.v===ordem)));const selecionada=ordLis.find(li=>li.dataset.v===ordem);if(selecionada)ordemTxt.textContent=selecionada.textContent.slice(1)}
 function escolherOrdem(li){
-  ordem=li.dataset.v;ordLis.forEach(x=>x.setAttribute('aria-selected',x===li));
+  ordem=li.dataset.v;if(filtro==='popular')filtro='todos';ordLis.forEach(x=>x.setAttribute('aria-selected',x===li));
   $('ordemTxt').textContent=li.textContent.slice(1);abrirOrdem(false);ordBtn.focus({preventScroll:true});render();
 }
 ordBtn.onclick=()=>abrirOrdem(!ord.classList.contains('aberta'));
@@ -420,7 +544,7 @@ function animarExploracao(){
   }));
 }
 
-function salvarFavs(){try{localStorage.setItem('homega-favs',JSON.stringify([...favs]))}catch(e){}$('favQtd').textContent=favs.size||''}
+function salvarFavs(){try{localStorage.setItem('homega-favs',JSON.stringify([...favs]))}catch(e){}$('favQtd').textContent=favs.size||'';$('navQtd').textContent=favs.size||''}
 function alternarFav(id,el){
   favs.has(id)?favs.delete(id):favs.add(id);salvarFavs();
   document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle('on',favs.has(id));b.setAttribute('aria-pressed',favs.has(id))});
@@ -429,11 +553,15 @@ function alternarFav(id,el){
   if(soFav)render();
 }
 const coracao=p=>`<button class="coracao${favs.has(p.id)?' on':''}" type="button" data-fav="${esc(p.id)}" aria-pressed="${favs.has(p.id)}" aria-label="Favoritar ${esc(p.nome)}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>`;
-const foto=(p,cls)=>p.img?`<span class="pincel"></span><span class="moldura"><img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src+'?r=1'}else this.closest('.moldura').classList.add('sem')"></span><span class="fonte">foto do anúncio</span>`:`<div class="ph">${ICONES[cls]||''}<small>foto do anúncio</small></div>`;
+const foto=(p,cls)=>p.img?`<span class="pincel"></span><span class="moldura carregando"><img onload="this.parentElement.classList.remove('carregando')" src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src+'?r=1'}else this.closest('.moldura').classList.add('sem')"></span><span class="fonte">foto do anúncio</span>`:`<div class="ph">${ICONES[cls]||''}<small>foto do anúncio</small></div>`;
 const notaTxt=p=>`<span class="nota"><span class="estrela">★</span> <b>${String(p.nota).replace('.',',')}</b> (${p.avaliacoes.toLocaleString('pt-BR')} avaliações na ${esc(p.ofertas[0].loja)})</span>`;
 const botao=o=>!linkOk(o.link)?`<span class="btn embreve" aria-disabled="true">Link em breve<small>${esc(o.preco)}</small></span>`:`<a class="btn ${btnCls(o.loja)}" href="${esc(o.link)}" target="_blank" rel="sponsored nofollow noopener">Ver na ${esc(o.loja)}<small>${esc(o.preco)}</small></a>`;
 const outras=p=>{const a=p.ofertas.slice(1).filter(x=>linkOk(x.link)).map(x=>`<a href="${esc(x.link)}" target="_blank" rel="sponsored nofollow noopener">${esc(x.loja)} · ${esc(x.preco)}</a>`).join(' · ');return a?`<span class="alt">ou ${a}</span>`:''};
 
+function precoCard(p){
+  const oferta=p.ofertas[0],valor=String(oferta.preco);
+  return `<span class="preco-card">${valor.toLowerCase().startsWith('a partir de')?'<small>A partir de</small>':''}${esc(valor.replace(/^a partir de\s*/i,''))}</span>`;
+}
 function card(p){
   const cls=clsCat(p.categoria),n=numero(p);
   return `<article class="card revela ${cls}" id="p-${esc(p.id)}">
@@ -441,7 +569,7 @@ function card(p){
   <span class="num">#${n}</span>${coracao(p)}
   <div class="b"><span class="cat">${esc(p.categoria)}</span>
   <h3><button type="button" data-abre="${esc(p.id)}">${esc(p.nome)}</button></h3><p class="porque">${esc(p.porque)}</p>
-  ${notaTxt(p)}${botao(p.ofertas[0])}${outras(p)}</div></article>`;
+  ${notaTxt(p)}${precoCard(p)}${botao(p.ofertas[0])}${outras(p)}<button type="button" class="detalhes-card" data-abre="${esc(p.id)}">Ver detalhes ›</button></div></article>`;
 }
 
 function render(){
@@ -451,16 +579,26 @@ function render(){
   const nq=q.match(/^#\s*(\d+)$|^(\d+)$/),nBusca=nq?+(nq[1]||nq[2]):0;
   let l=nBusca?D.produtos.filter(p=>numero(p)===nBusca&&(!soFav||favs.has(p.id))):
     D.produtos.filter(p=>(soFav?favs.has(p.id):(cat==='Todos'||p.categoria===cat))&&(!q||semAcento(p.nome+' '+p.porque+' '+p.categoria).includes(q)));
+  if(!nBusca){
+    if(filtro==='ate50')l=l.filter(p=>preco(p)>0&&preco(p)<=50);
+    if(filtro==='nota')l=l.filter(p=>p.nota>=4.9);
+    if(filtro==='popular')l=[...l].sort((a,b)=>b.avaliacoes-a.avaliacoes);
+  }
+  document.querySelectorAll('[data-filtro]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filtro===filtro)));
   const ord={nota:(a,b)=>b.nota-a.nota,menor:(a,b)=>preco(a)-preco(b),maior:(a,b)=>preco(b)-preco(a),aval:(a,b)=>b.avaliacoes-a.avaliacoes}[ordem];
-  if(ord)l=[...l].sort(ord);
+  if(ord&&filtro!=='popular')l=[...l].sort(ord);
   const home=!soFav&&cat==='Todos'&&!q;
   $('homeDestaques').hidden=!home;
+  $('contexto').hidden=home;
+  $('contextoNome').textContent=soFav?'Salvos':q?'Busca':cat;
+  const navAtual=soFav?'salvos':q?'buscar':cat==='Todos'?'inicio':'categorias';
+  document.querySelectorAll('[data-nav]').forEach(b=>{b.classList.toggle('on',b.dataset.nav===navAtual);b.setAttribute('aria-current',b.dataset.nav===navAtual?'page':'false')});
   $('favInfo').hidden=!(soFav&&favs.size);
-  $('titulo').firstChild.textContent=soFav?'Meus favoritos':(cat==='Todos'?'Todos os achados':cat);
+  $('titulo').firstChild.textContent=soFav?'Meus favoritos':(q?'Resultados da busca':cat==='Todos'?'Encontre seu próximo achado':cat);
   $('qtd').textContent=l.length===1?'1 achado':l.length+' achados';
   $('grid').innerHTML=l.length?l.map(card).join(''):
     `<div class="vazio">${soFav?'Você ainda não favoritou nenhum achado. Toque no coração de um item para guardar aqui.':(nBusca?`Não há achado com o número #${nBusca}. A lista vai do #1 ao #${D.produtos.length}.`:'Nenhum achado com essa busca ainda.')}<br><button class="b2" type="button" id="limpar">Ver todos os achados</button></div>`;
-  const lp=$('limpar');if(lp)lp.onclick=()=>{q='';$('busca').value='';ir('')};
+  const lp=$('limpar');if(lp)lp.onclick=inicio;
   revelar();
 }
 
@@ -502,7 +640,7 @@ function abrir(id,semHistorico){
     if(jan.animate){
       const reduzir=matchMedia('(prefers-reduced-motion: reduce)').matches;
       jan.animate(
-        [{opacity:0,transform:'translateY(25px) scale(.97)'},{opacity:1,transform:'translateY(0) scale(1)'}],
+        [{opacity:0,transform:matchMedia('(max-width:620px)').matches?'translateY(35%)':'translateY(25px) scale(.97)'},{opacity:1,transform:'translateY(0) scale(1)'}],
         {duration:reduzir?260:430,easing:'cubic-bezier(.18,.75,.22,1)',fill:'backwards'}
       );
     }
