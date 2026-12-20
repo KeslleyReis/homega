@@ -52,7 +52,7 @@ header{position:sticky;top:0;z-index:20;background:#fff9f3;border-bottom:1px sol
 .subbarra button:hover i{transform:scale(1.3);opacity:1}
 .subbarra button{font-weight:600}
 .subbarra button.on{color:var(--ameixa);background:rgba(123,53,85,.06)}
-.indicador-categoria{position:absolute;left:0;bottom:0;width:var(--largura,0px);height:3px;border-radius:3px 3px 0 0;pointer-events:none;opacity:0;transform:translateX(var(--posicao,0px));background:var(--categoria-ativa,var(--ameixa));transition:transform .36s cubic-bezier(.2,.75,.22,1),width .36s cubic-bezier(.2,.75,.22,1),background-color .25s,opacity .18s}
+.indicador-categoria{position:absolute;left:0;bottom:0;width:var(--largura,0px);height:3px;border-radius:3px 3px 0 0;pointer-events:none;opacity:0;transform:translateX(var(--posicao,0px));background:var(--categoria-ativa,var(--ameixa));transition:opacity .18s}
 .indicador-categoria.visivel{opacity:1}
 .subbarra button.on i{opacity:1;transform:scale(1.3)}
 .subbarra button.on small{background:var(--c);color:#fff}
@@ -227,11 +227,15 @@ dialog::backdrop{background:rgba(70,34,49,.48);backdrop-filter:blur(3px)}
 :focus-visible{outline:3px solid var(--ameixa);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}*:not(.ordem-lista){transition:none!important}.card.revela{opacity:1;transform:none}}
 /* Descoberta, filtros e navegação */
-header{transition:background-color .25s,box-shadow .25s}
-header.compacto{background-color:rgba(255,249,243,.93);box-shadow:0 3px 16px rgba(70,34,49,.07)}
-/* A marca encolhe visualmente sem alterar a altura do cabeçalho fixo. */
-.topo .logo{transition:transform .25s;transform-origin:left center}
-header.compacto .topo .logo{transform:scale(.88)}
+/* A mesma progressão controla o fundo, a sombra e a logo durante a rolagem. */
+header{
+  background-color:rgb(255 249 243 / calc(1 - var(--progresso-cabecalho,0) * .07));
+  box-shadow:0 3px 16px rgb(70 34 49 / calc(var(--progresso-cabecalho,0) * .07))
+}
+.topo .logo{transform:scale(calc(1 - var(--progresso-cabecalho,0) * .12));transform-origin:left center}
+@media(prefers-reduced-motion:reduce){
+  .topo .logo{transform:scale(calc(1 - var(--progresso-cabecalho,0) * .06))}
+}
 .busca{display:block}
 .sugestoes{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--papel);border:1px solid var(--ln);border-radius:12px;box-shadow:var(--sombra);padding:6px;z-index:30}
 .sugestoes[hidden]{display:none}
@@ -454,16 +458,35 @@ CATS.forEach(c=>{
   tabs.appendChild(b);
 });
 tabs.appendChild(indicadorCategoria);
-function posicionarIndicador(){
+function posicionarIndicador(animar=false){
   const ativo=tabs.querySelector('button.on');
+  const estavaVisivel=indicadorCategoria.classList.contains('visivel');
   indicadorCategoria.classList.toggle('visivel',Boolean(ativo));
-  if(!ativo)return;
-  indicadorCategoria.style.setProperty('--posicao',`${ativo.offsetLeft+8}px`);
-  indicadorCategoria.style.setProperty('--largura',`${ativo.offsetWidth-16}px`);
-  indicadorCategoria.style.setProperty('--categoria-ativa',ativo.style.getPropertyValue('--c'));
+  if(!ativo){
+    indicadorCategoria.getAnimations().find(animacao=>animacao.id==='indicador-categoria')?.cancel();
+    return;
+  }
+
+  const posicao=`${ativo.offsetLeft+8}px`;
+  const largura=`${ativo.offsetWidth-16}px`;
+  if(indicadorCategoria.style.getPropertyValue('--posicao')===posicao&&
+     indicadorCategoria.style.getPropertyValue('--largura')===largura)return;
+
+  const atual=getComputedStyle(indicadorCategoria);
+  const inicio={transform:atual.transform,width:atual.width,backgroundColor:atual.backgroundColor};
+  const cor=ativo.style.getPropertyValue('--c');
+  indicadorCategoria.style.setProperty('--posicao',posicao);
+  indicadorCategoria.style.setProperty('--largura',largura);
+  indicadorCategoria.style.setProperty('--categoria-ativa',cor);
+
+  if(animar&&estavaVisivel){
+    animarInteracao(indicadorCategoria,'indicador-categoria',[
+      inicio,{transform:`translateX(${posicao})`,width:largura,backgroundColor:cor}
+    ],{duration:reduzirMovimento.matches?210:420,easing:'cubic-bezier(.2,.72,.25,1)'});
+  }
 }
 if('ResizeObserver' in window){
-  const observarCategorias=new ResizeObserver(posicionarIndicador);
+  const observarCategorias=new ResizeObserver(()=>posicionarIndicador());
   tabs.querySelectorAll('button').forEach(botao=>observarCategorias.observe(botao));
 }
 const campoBusca=$('busca'),sugestoes=$('sugestoes');
@@ -501,12 +524,23 @@ document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{
   else{limparBusca();filtro='todos';ir('favoritos',true);rolarAteAchados(false,340)}
 });
 const cabecalho=document.querySelector('header');
+let progressoCabecalho=0;
+let quadroCabecalho=0;
 function atualizarCabecalho(){
-  const limite=cabecalho.classList.contains('compacto')?128:176;
-  cabecalho.classList.toggle('compacto',scrollY>limite);
+  const posicao=Math.max(0,Math.min(1,(scrollY-84)/156));
+  const destino=posicao*posicao*(3-2*posicao);
+  const passo=reduzirMovimento.matches?.4:.19;
+  progressoCabecalho+=(destino-progressoCabecalho)*passo;
+  const terminou=Math.abs(destino-progressoCabecalho)<.003;
+  if(terminou)progressoCabecalho=destino;
+  cabecalho.style.setProperty('--progresso-cabecalho',progressoCabecalho.toFixed(4));
+  quadroCabecalho=terminou?0:requestAnimationFrame(atualizarCabecalho);
 }
-addEventListener('scroll',atualizarCabecalho,{passive:true});
-atualizarCabecalho();
+function agendarCabecalho(){
+  if(!quadroCabecalho)quadroCabecalho=requestAnimationFrame(atualizarCabecalho);
+}
+addEventListener('scroll',agendarCabecalho,{passive:true});
+agendarCabecalho();
 
 $('favTopo').onclick=()=>{limparBusca();filtro='todos';ir(soFav?'':'favoritos',true);rolarAteAchados(false,340)};
 $('explorar').onclick=e=>{e.preventDefault();rolarAteAchados(true);animarExploracao()};
@@ -695,7 +729,7 @@ function render(animar=false){
     if(ativo)botao.setAttribute('aria-current','page');
     else botao.removeAttribute('aria-current');
   });
-  posicionarIndicador();
+  posicionarIndicador(animar);
   $('favTopo').classList.toggle('on',soFav);$('favTopo').setAttribute('aria-pressed',soFav);
   /* Busca por número: "2", "#2" ou "# 2" mostra o cartão #2, em qualquer categoria */
   const nq=q.match(/^#\s*(\d+)$|^(\d+)$/),nBusca=nq?+(nq[1]||nq[2]):0;
