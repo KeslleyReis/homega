@@ -450,16 +450,27 @@ const tabs=$('tabs');
 const indicadorCategoria=document.createElement('span');
 indicadorCategoria.className='indicador-categoria';
 indicadorCategoria.setAttribute('aria-hidden','true');
+let categoriaSobMouse=null;
 CATS.forEach(c=>{
   const b=document.createElement('button');b.type='button';b.dataset.cat=c.nome;b.style.setProperty('--c',c.cor);
   const n=c.nome==='Todos'?D.produtos.length:D.produtos.filter(p=>p.categoria===c.nome).length;
   b.innerHTML=`<i></i>${esc(c.nome)}<small>${n}</small>`;
   b.onclick=()=>selecionarCategoria(c.slug,b);
+  b.addEventListener('pointerenter',evento=>{
+    if(evento.pointerType!=='mouse')return;
+    categoriaSobMouse=b;
+    posicionarIndicador(true);
+  });
   tabs.appendChild(b);
 });
 tabs.appendChild(indicadorCategoria);
+tabs.addEventListener('pointerleave',()=>{
+  if(!categoriaSobMouse)return;
+  categoriaSobMouse=null;
+  posicionarIndicador(true);
+});
 function posicionarIndicador(animar=false){
-  const ativo=tabs.querySelector('button.on');
+  const ativo=categoriaSobMouse||tabs.querySelector('button.on');
   const estavaVisivel=indicadorCategoria.classList.contains('visivel');
   indicadorCategoria.classList.toggle('visivel',Boolean(ativo));
   if(!ativo){
