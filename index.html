@@ -30,7 +30,7 @@ a{color:inherit}button{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 
 /* Topo: barra de pesquisa + subbarra de categorias */
-header{position:sticky;top:0;z-index:20;background:rgba(255,249,243,.96);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--ln)}
+header{position:sticky;top:0;z-index:20;background:#fff9f3;border-bottom:1px solid var(--ln)}
 .topo{display:flex;align-items:center;gap:26px;padding:6px 24px}
 .topo .logo{height:77px;width:auto;max-width:100%;object-fit:contain;display:block}
 .busca{flex:1;min-width:0;position:relative}
@@ -42,7 +42,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,249,243,.96);backdro
 .fav-topo b{font-size:12px;background:var(--casa);color:#fff;border-radius:999px;padding:0 6px;min-width:18px;text-align:center}
 .fav-topo b:empty{display:none}
 
-.subbarra{display:flex;justify-content:center;gap:6px;overflow-x:auto;padding:2px 16px 0;scrollbar-width:none}
+.subbarra{position:relative;display:flex;justify-content:center;gap:6px;overflow-x:auto;padding:2px 16px 0;scrollbar-width:none}
 .subbarra::-webkit-scrollbar{display:none}
 .subbarra button{--c:var(--tx);position:relative;border:0;background:none;padding:9px 14px 11px;font-size:14px;cursor:pointer;white-space:nowrap;color:var(--mut);display:flex;align-items:center;gap:7px;transition:color .2s}
 .subbarra button i{width:8px;height:8px;border-radius:50%;background:var(--c);opacity:.55;transition:transform .25s,opacity .25s}
@@ -91,8 +91,8 @@ main.wrap{padding-top:18px}
 .ordem-rot{color:var(--mut)}
 .ordem-btn svg{width:16px;height:16px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .ordem-btn[aria-expanded=true] svg{transform:rotate(180deg)}
-.ordem-lista{position:absolute;right:0;top:calc(100% + 8px);z-index:12;list-style:none;margin:0;padding:6px;min-width:220px;background:var(--papel);border:1px solid var(--ln);border-radius:14px;box-shadow:0 14px 40px rgba(40,30,20,.14);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:top right;transition:opacity .22s,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
-.ordem.aberta .ordem-lista{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.ordem-lista{position:absolute;right:0;top:calc(100% + 8px);z-index:12;list-style:none;margin:0;padding:6px;min-width:220px;background:var(--papel);border:1px solid var(--ln);border-radius:14px;box-shadow:0 14px 40px rgba(40,30,20,.14);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px) scale(.96);transform-origin:top right;clip-path:inset(0 0 100% round 14px);transition:opacity .2s,transform .24s ease,clip-path .24s ease,visibility 0s .24s}
+.ordem.aberta .ordem-lista{opacity:1;visibility:visible;pointer-events:auto;transform:none;clip-path:inset(0 0 0 round 14px);transition-delay:0s}
 .ordem-lista li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;font-size:14px;cursor:pointer;transition:background .15s}
 .ordem-lista li i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--areia);color:var(--mut);transition:background .2s,color .2s}
 .ordem-lista li:hover,.ordem-lista li.foco{background:var(--areia)}
@@ -227,8 +227,9 @@ dialog::backdrop{background:rgba(70,34,49,.48);backdrop-filter:blur(3px)}
 /* Descoberta, filtros e navegação */
 header{transition:box-shadow .25s}
 header.compacto{box-shadow:0 3px 16px rgba(70,34,49,.07)}
-.topo .logo{transition:height .25s}
-header.compacto .topo .logo{height:56px}
+/* A marca encolhe visualmente sem alterar a altura do cabeçalho fixo. */
+.topo .logo{transition:transform .25s;transform-origin:left center}
+header.compacto .topo .logo{transform:scale(.88)}
 .busca{display:block}
 .sugestoes{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--papel);border:1px solid var(--ln);border-radius:12px;box-shadow:var(--sombra);padding:6px;z-index:30}
 .sugestoes[hidden]{display:none}
@@ -240,16 +241,10 @@ header.compacto .topo .logo{height:56px}
 .categoria-link img{width:100%;height:108px;object-fit:cover;transition:transform .4s}
 .categoria-link span{position:absolute;right:10px;top:50%;transform:translateY(-50%);max-width:51%;padding:11px 12px;background:rgba(255,244,232,.96);border-radius:10px;box-shadow:0 2px 8px rgba(70,34,49,.07)}
 .categoria-link:hover img{transform:scale(1.045)}
-.descoberta{margin:12px 0 23px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:rgba(255,244,232,.87);border:1px solid var(--ln);border-radius:14px}
-.descoberta h2{font-size:19px;color:var(--ameixa);margin:0 0 3px;letter-spacing:-.3px}
-.descoberta p{font-size:13px;color:var(--mut);margin:0}
-.descoberta-opcoes{display:flex;gap:7px;flex-wrap:wrap}
-.descoberta-opcoes button,.filtro{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ln);background:var(--papel);border-radius:999px;padding:8px 12px;color:var(--ameixa);font-weight:600;font-size:13px;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
-.descoberta-opcoes button:hover,.filtro:hover{background:var(--areia);transform:translateY(-1px);border-color:var(--ameixa)}
-.descoberta-opcoes button:last-child{background:var(--ameixa);color:var(--creme);border-color:var(--ameixa)}
+.descoberta-titulo{margin:14px 0 0;font-size:19px;line-height:1.2;color:var(--ameixa);letter-spacing:-.3px}
+.filtro{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ln);background:var(--papel);border-radius:999px;padding:8px 12px;color:var(--ameixa);font-weight:600;font-size:13px;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 15px}
 .filtro[aria-pressed=true]{background:var(--ameixa);border-color:var(--ameixa);color:var(--creme)}
-.filtro svg,.descoberta-opcoes svg{width:15px;height:15px;flex-shrink:0}
 .contexto{color:var(--mut);font-size:13px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
 .contexto[hidden]{display:none}
 .contexto button{border:0;background:none;color:var(--ameixa);padding:0;text-decoration:underline;cursor:pointer}
@@ -264,17 +259,10 @@ header.compacto .topo .logo{height:56px}
 @keyframes brilho{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 .nav-mobile{display:none}
 @media(max-width:620px){
-  header.compacto .topo .logo{height:48px}
   .categorias{gap:7px}
   .categoria-link{min-height:0;position:relative;display:flex;flex-direction:column}
   .categoria-link img{width:100%;height:62px}
   .categoria-link span{position:static;transform:none;max-width:none;background:transparent;box-shadow:none;padding:8px 7px;font-size:12px;flex:1}
-  .descoberta{padding:13px;gap:10px;margin:11px 0 18px}
-  .descoberta>div:first-child{width:100%}
-  .descoberta h2{font-size:17px}
-  .descoberta p{font-size:12px}
-  .descoberta-opcoes{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}
-  .descoberta-opcoes button{font-size:12px;padding:8px 5px}
   .filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:12px;padding:2px 0 5px}
   .filtro{flex-shrink:0;font-size:12px;padding:8px 10px}
   .card .porque{display:block;font-size:12px;line-height:1.35}
@@ -293,6 +281,50 @@ header.compacto .topo .logo{height:56px}
 }
 @media(max-width:620px) and (max-height:700px){.categoria-link img{height:48px}.categoria-link span{padding:6px 5px}.topo .logo{height:52px}}
 @media(prefers-reduced-motion:reduce){.foto .moldura.carregando::after{animation:none}}
+/* Interações do catálogo */
+.b1,.b2,.fav-topo,.ordem-btn,.filtro,.detalhes-card,.nav-mobile button,.fechar,.topo-btn{
+  transition:translate .18s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease
+}
+.filtro[aria-pressed=false]:hover,.fav-topo:hover,.ordem-btn:hover{background:var(--creme);border-color:var(--ameixa)}
+@media(hover:hover) and (pointer:fine){
+  .b1:hover,.b2:hover,.fav-topo:hover,.ordem-btn:hover,.filtro:hover,.detalhes-card:hover,.fechar:hover,.topo-btn:hover{transform:none;translate:0 -2px;box-shadow:var(--sombra)}
+  .card .btn:hover{transform:translateY(-2px);box-shadow:var(--sombra)}
+  .subbarra button:hover{color:var(--ameixa)}
+}
+.b1:active,.b2:active,.fav-topo:active,.ordem-btn:active,.filtro:active,.detalhes-card:active,.nav-mobile button:active,.fechar:active,.topo-btn:active{translate:0 1px}
+.grid.atualizando .card{opacity:1;transform:none;transition:none;pointer-events:none}
+.grid.atualizando .card>:not(.foto),.grid.atualizando .foto>*{visibility:hidden}
+.grid.atualizando .foto::after{
+  content:"";position:absolute;inset:0;z-index:2;
+  background:
+    linear-gradient(105deg,transparent 28%,rgba(255,255,255,.72) 48%,transparent 68%) 130% 0 / 220% 100% no-repeat,
+    linear-gradient(var(--cb),var(--cb)) top / 100% 100% no-repeat;
+  animation:onda-resultados .8s ease-in-out both
+}
+.grid.atualizando .card::after{
+  content:"";position:absolute;z-index:2;left:14px;right:14px;bottom:16px;height:100px;
+  background:linear-gradient(var(--ln),var(--ln)) 0 0 / 74% 9px no-repeat,
+    linear-gradient(var(--areia),var(--areia)) 0 22px / 92% 8px no-repeat,
+    linear-gradient(var(--ln),var(--ln)) 0 52px / 40% 9px no-repeat,
+    linear-gradient(var(--areia),var(--areia)) bottom / 100% 25px no-repeat;
+  border-radius:7px
+}
+.grid.atualizando .vazio{animation:chegada .28s ease both}
+@keyframes onda-resultados{to{background-position:-65% 0,top}}
+@media(max-width:620px){
+  .descoberta-titulo{font-size:15px;margin:10px 0 0}
+  .categorias{margin:6px 0 12px}
+  .hero-in{padding:13px 15px}
+  .hero h1{font-size:clamp(26px,7.5vw,33px)}
+  .hero p{margin-bottom:8px}
+  .hero .b1{padding:8px 13px}
+  .hero-foto{aspect-ratio:3.65/1}
+  .categoria-link img{height:49px}
+  .categoria-link span{padding:6px 5px}
+  .barra{margin-bottom:7px}
+  .barra h2{font-size:21px}
+  .ordem-btn{padding:6px 10px;font-size:12px}
+}
 </style></head><body>
 
 <header>
@@ -320,21 +352,13 @@ header.compacto .topo .logo{height:56px}
         <img src="img/hero-homega.webp" alt="Ambiente organizado com itens para casa, escritório e viagem" width="1200" height="800" fetchpriority="high">
       </figure>
     </section>
-    <nav class="categorias" aria-label="Explore as categorias">
+    <h2 class="descoberta-titulo" id="descobertaTitulo">O que você quer organizar hoje?</h2>
+    <nav class="categorias" id="categorias" aria-labelledby="descobertaTitulo">
       <a class="categoria-link" href="#casa"><img src="img/categoria-casa.webp" alt="" width="480" height="360"><span>Casa e organização</span></a>
       <a class="categoria-link" href="#escritorio"><img src="img/categoria-escritorio-v3.webp" alt="" width="720" height="400"><span>Escritório</span></a>
       <a class="categoria-link" href="#viagem"><img src="img/categoria-viagem.webp" alt="" width="480" height="360"><span>Viagem e rotina</span></a>
     </nav>
     <div class="selos so-pc"><span>Nota mínima 4,5 nas lojas</span><span>Links diretos para o anúncio</span><span>Compra, entrega e troca pela loja</span></div>
-    <section class="descoberta" aria-labelledby="descobertaTitulo">
-      <div><h2 id="descobertaTitulo">O que você quer organizar hoje?</h2><p>Escolha seu objetivo e descubra achados para a sua rotina.</p></div>
-      <div class="descoberta-opcoes">
-        <button type="button" data-descoberta="casa">Minha casa</button>
-        <button type="button" data-descoberta="escritorio">Meu espaço de trabalho</button>
-        <button type="button" data-descoberta="viagem">Minha próxima viagem</button>
-        <button type="button" data-descoberta="surpresa">Me surpreenda ✦</button>
-      </div>
-    </section>
   </div>
 
   <div class="contexto" id="contexto" hidden><button type="button" id="contextoInicio">Início</button><span aria-hidden="true">›</span><span id="contextoNome"></span></div>
@@ -342,7 +366,7 @@ header.compacto .topo .logo{height:56px}
     <h2 id="titulo">Todos os achados<small id="qtd"></small></h2>
     <div class="ordem" id="ordem">
       <button type="button" class="ordem-btn" id="ordemBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="ordemLista"><span class="ordem-rot">Ordenar:</span> <b id="ordemTxt">Mais recomendados</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-      <ul class="ordem-lista" id="ordemLista" role="listbox" aria-label="Ordenar achados" tabindex="-1">
+      <ul class="ordem-lista" id="ordemLista" aria-hidden="true" role="listbox" aria-label="Ordenar achados" tabindex="-1">
         <li role="option" data-v="rel" aria-selected="true"><i>✦</i>Mais recomendados</li>
         <li role="option" data-v="nota"><i>★</i>Melhor nota</li>
         <li role="option" data-v="menor"><i>↓</i>Menor preço</li>
@@ -417,7 +441,7 @@ CATS.forEach(c=>{
   const b=document.createElement('button');b.type='button';b.dataset.cat=c.nome;b.style.setProperty('--c',c.cor);
   const n=c.nome==='Todos'?D.produtos.length:D.produtos.filter(p=>p.categoria===c.nome).length;
   b.innerHTML=`<i></i>${esc(c.nome)}<small>${n}</small>`;
-  b.onclick=()=>{limparBusca();filtro='todos';ir(c.slug);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});irParaLista()};
+  b.onclick=()=>selecionarCategoria(c.slug,b);
   tabs.appendChild(b);
 });
 const campoBusca=$('busca'),sugestoes=$('sugestoes');
@@ -438,11 +462,14 @@ document.addEventListener('click',e=>{if(!e.target.closest('.busca'))fecharSuges
 function limparBusca(){q='';campoBusca.value='';fecharSugestoes()}
 function inicio(){limparBusca();filtro='todos';ir('');scrollTo({top:0,behavior:'smooth'})}
 $('contextoInicio').onclick=inicio;
-document.querySelectorAll('[data-filtro]').forEach(b=>b.onclick=()=>{filtro=b.dataset.filtro; if(filtro==='popular')ordem='aval';else if(filtro==='nota')ordem='nota';else ordem='rel'; sincronizarOrdem();render()});
-document.querySelectorAll('[data-descoberta]').forEach(b=>b.onclick=()=>{
-  limparBusca();filtro='todos';
-  if(b.dataset.descoberta==='surpresa')abrir(D.produtos[Math.floor(Math.random()*D.produtos.length)].id);
-  else{ir(b.dataset.descoberta);rolarAteAchados(true)}
+document.querySelectorAll('[data-filtro]').forEach(botao=>{
+  botao.onclick=()=>{
+    if(filtro===botao.dataset.filtro)return;
+    filtro=botao.dataset.filtro;
+    ordem=filtro==='popular'?'aval':filtro==='nota'?'nota':'rel';
+    sincronizarOrdem();
+    render(true);
+  };
 });
 document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{
   const alvo=b.dataset.nav;
@@ -451,16 +478,42 @@ document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{
   else if(alvo==='buscar'){campoBusca.focus();atualizarSugestoes();document.querySelectorAll('[data-nav]').forEach(el=>{el.classList.toggle('on',el===b);el.setAttribute('aria-current',el===b?'page':'false')})}
   else{limparBusca();filtro='todos';ir('favoritos');irParaLista()}
 });
-addEventListener('scroll',()=>document.querySelector('header').classList.toggle('compacto',scrollY>160),{passive:true});
+const cabecalho=document.querySelector('header');
+function atualizarCabecalho(){
+  const limite=cabecalho.classList.contains('compacto')?128:176;
+  cabecalho.classList.toggle('compacto',scrollY>limite);
+}
+addEventListener('scroll',atualizarCabecalho,{passive:true});
+atualizarCabecalho();
 
 $('favTopo').onclick=()=>{limparBusca();filtro='todos';ir(soFav?'':'favoritos');irParaLista()};
 $('explorar').onclick=e=>{e.preventDefault();rolarAteAchados(true);animarExploracao()};
 document.querySelector('.topo a').onclick=e=>{e.preventDefault();inicio()};
-document.querySelectorAll('.categoria-link').forEach(a=>a.onclick=e=>{e.preventDefault();limparBusca();filtro='todos';ir(a.hash.slice(1));irParaLista()});
+function selecionarCategoria(slug,botao){
+  limparBusca();
+  filtro='todos';
+  ir(slug,true);
+  if(botao){
+    const esquerda=botao.offsetLeft+(botao.offsetWidth-tabs.clientWidth)/2;
+    const reduzir=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    tabs.scrollTo({left:esquerda,behavior:reduzir?'instant':'smooth'});
+  }
+  rolarAteAchados();
+}
+document.querySelectorAll('.categoria-link').forEach(link=>{
+  link.onclick=evento=>{
+    if(evento.ctrlKey||evento.metaKey||evento.shiftKey||evento.altKey)return;
+    evento.preventDefault();
+    selecionarCategoria(link.hash.slice(1));
+  };
+});
 
 /* Endereços de cada tela: #escritorio, #casa, #viagem, #favoritos (o botão Voltar funciona) */
-function ir(h){history.pushState(null,'',h?'#'+h:location.pathname+location.search);lerEndereco()}
-function lerEndereco(){
+function ir(h,animar=false){
+  if(location.hash!==(h?'#'+h:''))history.pushState(null,'',h?'#'+h:location.pathname+location.search);
+  lerEndereco(animar);
+}
+function lerEndereco(animar=false){
   const h=decodeURIComponent(location.hash.slice(1));
   /* Link fixo do produto: #p/<id>. Links antigos #item-N (posição) viram #p/<id>. */
   const it=h.match(/^item-(\d+)$/);
@@ -477,22 +530,25 @@ function lerEndereco(){
   }
   const c=CATS.find(x=>x.slug&&x.slug===h);
   soFav=h.startsWith('favoritos');cat=c?c.nome:'Todos';
-  render();
+  render(animar);
 }
-addEventListener('popstate',lerEndereco);
+addEventListener('popstate',()=>lerEndereco());
 
 /* Lista de ordenação */
 const ord=$('ordem'),ordBtn=$('ordemBtn'),ordLis=[...ord.querySelectorAll('li')];
 let ordFoco=0;
 function abrirOrdem(abre){
-  ord.classList.toggle('aberta',abre);ordBtn.setAttribute('aria-expanded',abre);
+  if(!abre&&$('ordemLista').contains(document.activeElement))ordBtn.focus({preventScroll:true});
+  ord.classList.toggle('aberta',abre);
+  ordBtn.setAttribute('aria-expanded',String(abre));
+  $('ordemLista').setAttribute('aria-hidden',String(!abre));
   if(abre){ordFoco=ordLis.findIndex(li=>li.dataset.v===ordem);focarOrdem();$('ordemLista').focus({preventScroll:true})}
 }
 function focarOrdem(){ordLis.forEach((li,i)=>li.classList.toggle('foco',i===ordFoco))}
 function sincronizarOrdem(){ordLis.forEach(li=>li.setAttribute('aria-selected',String(li.dataset.v===ordem)));const selecionada=ordLis.find(li=>li.dataset.v===ordem);if(selecionada)ordemTxt.textContent=selecionada.textContent.slice(1)}
 function escolherOrdem(li){
   ordem=li.dataset.v;if(filtro==='popular')filtro='todos';ordLis.forEach(x=>x.setAttribute('aria-selected',x===li));
-  $('ordemTxt').textContent=li.textContent.slice(1);abrirOrdem(false);ordBtn.focus({preventScroll:true});render();
+  $('ordemTxt').textContent=li.textContent.slice(1);abrirOrdem(false);ordBtn.focus({preventScroll:true});render(true);
 }
 ordBtn.onclick=()=>abrirOrdem(!ord.classList.contains('aberta'));
 ordLis.forEach(li=>li.onclick=()=>escolherOrdem(li));
@@ -572,7 +628,7 @@ function card(p){
   ${notaTxt(p)}${precoCard(p)}${botao(p.ofertas[0])}${outras(p)}<button type="button" class="detalhes-card" data-abre="${esc(p.id)}">Ver detalhes ›</button></div></article>`;
 }
 
-function render(){
+function render(animar=false){
   [...tabs.children].forEach(b=>b.classList.toggle('on',!soFav&&b.dataset.cat===cat));
   $('favTopo').classList.toggle('on',soFav);$('favTopo').setAttribute('aria-pressed',soFav);
   /* Busca por número: "2", "#2" ou "# 2" mostra o cartão #2, em qualquer categoria */
@@ -596,10 +652,32 @@ function render(){
   $('favInfo').hidden=!(soFav&&favs.size);
   $('titulo').firstChild.textContent=soFav?'Meus favoritos':(q?'Resultados da busca':cat==='Todos'?'Encontre seu próximo achado':cat);
   $('qtd').textContent=l.length===1?'1 achado':l.length+' achados';
-  $('grid').innerHTML=l.length?l.map(card).join(''):
+  const conteudo=l.length?l.map(card).join(''):
     `<div class="vazio">${soFav?'Você ainda não favoritou nenhum achado. Toque no coração de um item para guardar aqui.':(nBusca?`Não há achado com o número #${nBusca}. A lista vai do #1 ao #${D.produtos.length}.`:'Nenhum achado com essa busca ainda.')}<br><button class="b2" type="button" id="limpar">Ver todos os achados</button></div>`;
-  const lp=$('limpar');if(lp)lp.onclick=inicio;
-  revelar();
+  mostrarResultados(conteudo,animar);
+}
+
+let transicaoResultados;
+function mostrarResultados(conteudo,animar){
+  const grade=$('grid');
+  clearTimeout(transicaoResultados);
+  grade.classList.remove('explorando');
+  const animacao=!matchMedia('(prefers-reduced-motion: reduce)').matches&&animar;
+  grade.classList.toggle('atualizando',animacao);
+  grade.inert=animacao;
+  grade.setAttribute('aria-busy',String(animacao));
+  grade.innerHTML=conteudo;
+
+  const mostrar=()=>{
+    grade.classList.remove('atualizando');
+    grade.inert=false;
+    grade.setAttribute('aria-busy','false');
+    const limpar=$('limpar');
+    if(limpar)limpar.onclick=inicio;
+    revelar();
+  };
+  if(animacao)transicaoResultados=setTimeout(mostrar,280);
+  else mostrar();
 }
 
 /* Animação de entrada dos cartões */
