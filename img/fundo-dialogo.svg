@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ameixa" x1="0" y1="0" x2="1" y2=".6">
+      <stop stop-color="#7B3555" stop-opacity=".14"/>
+      <stop offset=".65" stop-color="#7B3555" stop-opacity=".035"/>
+      <stop offset="1" stop-color="#7B3555" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="terracota" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#E7835D" stop-opacity=".18"/>
+      <stop offset=".65" stop-color="#E7835D" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#E7835D" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="direita" x1="1" y1="1" x2="0" y2="0">
+      <stop stop-color="#7B3555" stop-opacity=".14"/>
+      <stop offset=".7" stop-color="#7B3555" stop-opacity=".055"/>
+      <stop offset="1" stop-color="#7B3555" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="suave" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <g fill="none" stroke-linecap="round">
+    <path d="M-90 270 C90 88 232 100 387 186 S640 290 782 186" stroke="url(#ameixa)" stroke-width="47" filter="url(#suave)"/>
+    <path d="M-72 284 C92 122 239 128 385 205 S640 304 775 202" stroke="url(#ameixa)" stroke-width="3"/>
+    <path d="M-100 734 C57 630 155 676 302 786 S456 884 550 887" stroke="url(#terracota)" stroke-width="58" filter="url(#suave)"/>
+    <path d="M-82 760 C58 654 162 695 303 806 S451 905 530 902" stroke="url(#terracota)" stroke-width="3"/>
+    <path d="M1515 728 C1356 643 1245 680 1154 767 S1015 884 914 898" stroke="url(#direita)" stroke-width="54" filter="url(#suave)"/>
+    <path d="M1510 710 C1356 627 1240 663 1146 749 S1010 866 923 880" stroke="url(#direita)" stroke-width="3"/>
+    <path d="M1495 142 C1405 95 1300 105 1210 170" stroke="#E7835D" stroke-width="3" opacity=".09"/>
+  </g>
+  <g fill="none" stroke-width="1.4" opacity=".12"><rect x="22" y="438" width="15" height="15" rx="2" stroke="#E7835D" transform="rotate(45 29.5 445.5)"/><rect x="1387" y="450" width="16" height="16" rx="2" stroke="#7B3555" transform="rotate(45 1395 458)"/></g>
+</svg>
